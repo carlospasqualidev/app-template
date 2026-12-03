@@ -397,5 +397,21 @@ describe("posthog", () => {
         withoutEnvironment,
       );
     });
+
+    it("omite app_version vazio", () => {
+      enableAnalyticsEnv();
+      const { captureAnalyticsEvent } = loadPostHogModule(false);
+
+      captureAnalyticsEvent(ANALYTICS_EVENTS.USER_SIGNED_IN, {
+        ...baseProperties,
+        app_version: "",
+      });
+
+      const { app_version: _omitted, ...withoutVersion } = baseProperties;
+      expect(mockCapture).toHaveBeenCalledWith(
+        "user_signed_in",
+        withoutVersion,
+      );
+    });
   });
 });

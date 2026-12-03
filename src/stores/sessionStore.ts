@@ -1,5 +1,11 @@
 import { create } from "zustand";
 
+import { ANALYTICS_EVENTS } from "@/lib/analytics";
+import {
+  captureUserEvent,
+  identifyAnalyticsUser,
+  resetAnalyticsUser,
+} from "@/lib/analyticsUser";
 import { sessionUserRef } from "@/services/api/sessionUserRef";
 import { sessionService } from "@/services/session/sessionService";
 import type { ISignInService, ISignUpService } from "@/services/session/types";
@@ -18,12 +24,20 @@ interface ISessionState {
   signOut: () => Promise<void>;
 }
 
-/** Mantém o `sessionUserRef` (usado pelo log de erros) em sincronia com o store. */
-function syncUser(user: IUser | null): void {
+/**
+ * Mantém o `sessionUserRef` (usado pelo log de erros) e a identidade do
+ * PostHog em sincronia com o store. Único lugar que chama o `reset()`.
+ */
+async function syncUser(user: IUser | null): Promise<void> {
   sessionUserRef.set(user);
+  if (user) {
+    identifyAnalyticsUser(user);
+    return;
+  }
+  await resetAnalyticsUser();
 }
 
-export const useSessionStore = create<ISessionState>((set) => ({
+export const useSessionStore = create<ISessionState>((set, get) => ({
   user: null,
   status: "idle",
   isAuthenticating: false,
@@ -32,10 +46,10 @@ export const useSessionStore = create<ISessionState>((set) => ({
     set({ status: "validating" });
     try {
       const { user } = await sessionService.validate();
-      syncUser(user);
+      await syncUser(user);
       set({ user, status: "authenticated" });
     } catch {
-      syncUser(null);
+      await syncUser(null);
       set({ user: null, status: "unauthenticated" });
     }
   },
@@ -44,7 +58,8 @@ export const useSessionStore = create<ISessionState>((set) => ({
     set({ isAuthenticating: true });
     try {
       const { user } = await sessionService.signIn(data);
-      syncUser(user);
+      await syncUser(user);
+      captureUserEvent(ANALYTICS_EVENTS.USER_SIGNED_IN, user);
       set({ user, status: "authenticated" });
     } finally {
       set({ isAuthenticating: false });
@@ -55,7 +70,8 @@ export const useSessionStore = create<ISessionState>((set) => ({
     set({ isAuthenticating: true });
     try {
       const { user } = await sessionService.signUp(data);
-      syncUser(user);
+      await syncUser(user);
+      captureUserEvent(ANALYTICS_EVENTS.USER_REGISTERED, user);
       set({ user, status: "authenticated" });
     } finally {
       set({ isAuthenticating: false });
@@ -63,8 +79,14 @@ export const useSessionStore = create<ISessionState>((set) => ({
   },
 
   signOut: async () => {
+    const signedOutUser = get().user;
+    // Se `sessionService.signOut()` lançar, o usuário segue no store, sem
+    // `reset()` e sem `user_signed_out`: é o comportamento atual, não esquecimento.
     await sessionService.signOut();
-    syncUser(null);
+    if (signedOutUser) {
+      captureUserEvent(ANALYTICS_EVENTS.USER_SIGNED_OUT, signedOutUser);
+    }
+    await syncUser(null);
     set({ user: null, status: "unauthenticated" });
   },
 }));

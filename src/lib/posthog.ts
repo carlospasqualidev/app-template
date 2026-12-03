@@ -123,14 +123,16 @@ if (isAnalyticsEnabled) {
   });
 }
 
-/** Captura tipada contra o vocabulário do `@/lib/analytics`. `app_environment` e `company_id` vazios são omitidos. */
+/** Captura tipada contra o vocabulário do `@/lib/analytics`. `app_environment`, `app_version` e `company_id` vazios são omitidos. */
 export const captureAnalyticsEvent: AnalyticsCapture = (event, properties) => {
   const eventProperties: PostHogEventProperties = {
     app_platform: properties.app_platform,
     app_name: properties.app_name,
-    app_version: properties.app_version,
     is_internal: properties.is_internal,
   };
+  if (properties.app_version) {
+    eventProperties.app_version = properties.app_version;
+  }
   if (properties.app_environment) {
     eventProperties.app_environment = properties.app_environment;
   }
