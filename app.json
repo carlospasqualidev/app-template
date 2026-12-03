@@ -41,7 +41,8 @@
       ],
       "@react-native-community/datetimepicker",
       "expo-secure-store",
-      "react-native-edge-to-edge"
+      "react-native-edge-to-edge",
+      "expo-localization"
     ],
     "experiments": {
       "typedRoutes": true,

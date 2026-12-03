@@ -1,5 +1,6 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Stack } from "expo-router";
+import { PostHogProvider } from "posthog-react-native";
 import { useEffect } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
@@ -11,6 +12,7 @@ import { Toaster } from "sonner-native";
 import { SessionBoot } from "@/components/sessionBoot";
 import { SystemBarsBackground } from "@/components/systemBars";
 import { useReactQueryFocus } from "@/hooks/useReactQueryFocus";
+import { posthog } from "@/lib/posthog";
 import { queryClient } from "@/lib/queryClient";
 import { useSessionStore } from "@/stores/sessionStore";
 
@@ -33,31 +35,37 @@ export default function RootLayout() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-      <KeyboardProvider>
-        <QueryClientProvider client={queryClient}>
-          <SafeAreaProvider>
-            {/* Ícones das DUAS barras (status + navegação) acompanham o tema do SO:
+      {/* `captureScreens` desligado: o Expo Router não expõe o NavigationContainer
+        que a lib espera; o evento de tela é capturado à parte. */}
+      <PostHogProvider client={posthog} autocapture={{ captureScreens: false }}>
+        <KeyboardProvider>
+          <QueryClientProvider client={queryClient}>
+            <SafeAreaProvider>
+              {/* Ícones das DUAS barras (status + navegação) acompanham o tema do SO:
               escuros no claro, claros no escuro. Sem isto, no edge-to-edge a barra de
               navegação fica com botões claros (invisíveis) sobre o fundo claro. */}
-            <SystemBars style={rt.colorScheme === "dark" ? "light" : "dark"} />
-            {isValidatingSession ? (
-              <SessionBoot />
-            ) : (
-              <Stack
-                screenOptions={{
-                  headerShown: false,
-                  // Fundo da cena = fundo do tema; sem isso, a transição de slide mostra o
-                  // branco padrão do navegador por um frame antes de a tela pintar (flash no
-                  // tema escuro).
-                  contentStyle: { backgroundColor: theme.colors.background },
-                }}
+              <SystemBars
+                style={rt.colorScheme === "dark" ? "light" : "dark"}
               />
-            )}
-            <SystemBarsBackground />
-            <Toaster position="top-center" theme="system" richColors />
-          </SafeAreaProvider>
-        </QueryClientProvider>
-      </KeyboardProvider>
+              {isValidatingSession ? (
+                <SessionBoot />
+              ) : (
+                <Stack
+                  screenOptions={{
+                    headerShown: false,
+                    // Fundo da cena = fundo do tema; sem isso, a transição de slide mostra o
+                    // branco padrão do navegador por um frame antes de a tela pintar (flash no
+                    // tema escuro).
+                    contentStyle: { backgroundColor: theme.colors.background },
+                  }}
+                />
+              )}
+              <SystemBarsBackground />
+              <Toaster position="top-center" theme="system" richColors />
+            </SafeAreaProvider>
+          </QueryClientProvider>
+        </KeyboardProvider>
+      </PostHogProvider>
     </GestureHandlerRootView>
   );
 }

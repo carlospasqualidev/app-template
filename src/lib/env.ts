@@ -24,6 +24,16 @@ const envSchema = z.object({
     (value) => (value === "" ? undefined : value),
     z.url().optional(),
   ),
+  /** Chave do projeto PostHog. Sem ela (ou sem o host), o analytics fica desligado. */
+  EXPO_PUBLIC_POSTHOG_API_KEY: z.preprocess(
+    (value) => (value === "" ? undefined : value),
+    z.string().optional(),
+  ),
+  /** Host do PostHog. Ex.: https://eu.i.posthog.com */
+  EXPO_PUBLIC_POSTHOG_HOST: z.preprocess(
+    (value) => (value === "" ? undefined : value),
+    z.url().optional(),
+  ),
 });
 
 // O Expo substitui `process.env.EXPO_PUBLIC_*` estaticamente no bundle — leia
@@ -34,6 +44,8 @@ const parsed = envSchema.safeParse({
   EXPO_PUBLIC_PROJECT_ENVIRONMENT: process.env.EXPO_PUBLIC_PROJECT_ENVIRONMENT,
   EXPO_PUBLIC_PROJECT_SIDE: process.env.EXPO_PUBLIC_PROJECT_SIDE,
   EXPO_PUBLIC_ERROR_LOG_URL: process.env.EXPO_PUBLIC_ERROR_LOG_URL,
+  EXPO_PUBLIC_POSTHOG_API_KEY: process.env.EXPO_PUBLIC_POSTHOG_API_KEY,
+  EXPO_PUBLIC_POSTHOG_HOST: process.env.EXPO_PUBLIC_POSTHOG_HOST,
 });
 
 if (!parsed.success) {
