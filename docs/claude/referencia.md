@@ -12,7 +12,7 @@ src/
 │   └── (app)/           # grupo protegido — _layout (redirect + tabs + ErrorBoundary), telas
 ├── components/          # componentes próprios (Unistyles; rn-primitives só no checkbox); form/ agrupa o kit
 ├── hooks/               # hooks reutilizáveis
-├── lib/                 # utilidades puras (env, queryClient, toast, getInitials)
+├── lib/                 # utilidades puras (env, queryClient, toast, getInitials, analytics)
 ├── screens/             # implementação das telas; uma pasta por feature (auth/, showcase/…)
 ├── services/            # acesso a dados — api/ (cliente) e <módulo>/ (chamadas + session)
 ├── stores/              # stores Zustand de client state global (sessão…)
