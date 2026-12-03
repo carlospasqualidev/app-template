@@ -7,6 +7,12 @@
     "icon": "./assets/images/icon.png",
     "scheme": "apptemplate",
     "userInterfaceStyle": "automatic",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "enabled": false
+    },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#7D00B8",
