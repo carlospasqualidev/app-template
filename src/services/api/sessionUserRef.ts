@@ -1,11 +1,9 @@
 import type { IUser } from "@/types/user/types";
 
 /**
- * Referência mutável e isolada do usuário autenticado.
- *
- * Existe para quebrar o ciclo de imports entre `errorHandlers` (que precisa do
- * usuário ao reportar erros) e o store de sessão (que importa serviços que, por
- * sua vez, dependem de `errorHandlers`).
+ * Referência mutável e isolada do usuário autenticado, para leitura síncrona
+ * fora do React sem importar o store de sessão (que importa serviços que, por
+ * sua vez, dependem do cliente `api`).
  *
  * O store de sessão mantém esta referência sincronizada via `set`.
  */

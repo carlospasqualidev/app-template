@@ -41,7 +41,7 @@ function dropEventWithForbiddenProperties(
   return carriesForbiddenKey ? null : event;
 }
 
-/** Só liga com chave e host, fora de desenvolvimento (mesmo sinal do reporte de erro). */
+/** Só liga com chave e host, fora de desenvolvimento. */
 const isAnalyticsEnabled =
   !__DEV__ &&
   Boolean(env.EXPO_PUBLIC_POSTHOG_API_KEY) &&

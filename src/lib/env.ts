@@ -13,17 +13,12 @@ import { z } from "zod";
 const envSchema = z.object({
   /** URL base da API. Ex.: http://localhost:8080/api */
   EXPO_PUBLIC_API_URL: z.url(),
-  /** Nome do projeto, usado em logs de erro. */
+  /** Nome do projeto, enviado como `app_name` nos eventos de analytics. */
   EXPO_PUBLIC_PROJECT_NAME: z.string().min(1).default("App"),
   /** Ambiente lógico do projeto (ex.: Sandbox, Production). */
   EXPO_PUBLIC_PROJECT_ENVIRONMENT: z.string().optional(),
   /** Lado da aplicação (ex.: Client, Backoffice). */
   EXPO_PUBLIC_PROJECT_SIDE: z.string().optional(),
-  /** Endpoint opcional para reporte de erros em produção. */
-  EXPO_PUBLIC_ERROR_LOG_URL: z.preprocess(
-    (value) => (value === "" ? undefined : value),
-    z.url().optional(),
-  ),
   /** Chave do projeto PostHog. Sem ela (ou sem o host), o analytics fica desligado. */
   EXPO_PUBLIC_POSTHOG_API_KEY: z.preprocess(
     (value) => (value === "" ? undefined : value),
@@ -43,7 +38,6 @@ const parsed = envSchema.safeParse({
   EXPO_PUBLIC_PROJECT_NAME: process.env.EXPO_PUBLIC_PROJECT_NAME,
   EXPO_PUBLIC_PROJECT_ENVIRONMENT: process.env.EXPO_PUBLIC_PROJECT_ENVIRONMENT,
   EXPO_PUBLIC_PROJECT_SIDE: process.env.EXPO_PUBLIC_PROJECT_SIDE,
-  EXPO_PUBLIC_ERROR_LOG_URL: process.env.EXPO_PUBLIC_ERROR_LOG_URL,
   EXPO_PUBLIC_POSTHOG_API_KEY: process.env.EXPO_PUBLIC_POSTHOG_API_KEY,
   EXPO_PUBLIC_POSTHOG_HOST: process.env.EXPO_PUBLIC_POSTHOG_HOST,
 });

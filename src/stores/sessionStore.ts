@@ -25,7 +25,7 @@ interface ISessionState {
 }
 
 /**
- * Mantém o `sessionUserRef` (usado pelo log de erros) e a identidade do
+ * Mantém o `sessionUserRef` (leitura síncrona fora do React) e a identidade do
  * PostHog em sincronia com o store. Único lugar que chama o `reset()`.
  */
 async function syncUser(user: IUser | null): Promise<void> {

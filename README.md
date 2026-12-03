@@ -65,6 +65,7 @@ unistyles.ts     # tema (cores, tipografia, breakpoints)
 - **Formulários sempre com `useZodForm` + campos de `@/components/form`**, validados por Zod.
 - **Token de sessão em `expo-secure-store`** (nunca `AsyncStorage`).
 - **UI em pt-BR**, código em inglês. Suporte a **claro e escuro** é obrigatório em todo componente/tela.
+- **Erro de render nas rotas de `(app)`** cai no `ErrorBoundary` do layout, que mostra o `ErrorFallback` e reporta ao PostHog um erro saneado (sem mensagem nem dado pessoal). Ponto aberto: `(auth)` e `+not-found` seguem sem limite de erro, então um erro de render ali não é reportado.
 
 Regras gerais no [`CLAUDE.md`](CLAUDE.md), com a versão curta de a11y, LGPD/PII e object injection; o detalhe está em [`docs/claude/ui-telas.md`](docs/claude/ui-telas.md) (a11y) e [`docs/claude/seguranca.md`](docs/claude/seguranca.md) (LGPD/PII, object injection); rotas, HTTP, formulários, componentes e tema em [`docs/conventions.md`](docs/conventions.md); testes em [`docs/testing-guide.md`](docs/testing-guide.md).
 

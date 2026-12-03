@@ -1,8 +1,11 @@
-import { type ErrorBoundaryProps, Redirect } from "expo-router";
+import { type ErrorBoundaryProps, Redirect, useSegments } from "expo-router";
 import { Blocks, Newspaper, User } from "lucide-react-native";
+import { useEffect, useRef } from "react";
 
 import { ErrorFallback } from "@/components/errorFallback";
 import { TabBar, type ITab } from "@/components/tabBar";
+import { reportScreenError } from "@/lib/errorReporting";
+import { getScreenName } from "@/lib/screenTracking";
 import { useSessionStore } from "@/stores/sessionStore";
 
 const tabs: ITab[] = [
@@ -23,5 +26,17 @@ export default function AppLayout() {
 }
 
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  const screenName = getScreenName(useSegments());
+  // O ref segura o reporte repetido do mesmo erro (StrictMode, troca de rota).
+  const reportedError = useRef<Error | null>(null);
+
+  useEffect(() => {
+    if (reportedError.current === error) {
+      return;
+    }
+    reportedError.current = error;
+    reportScreenError(error, screenName);
+  }, [error, screenName]);
+
   return <ErrorFallback error={error} onRetry={retry} />;
 }

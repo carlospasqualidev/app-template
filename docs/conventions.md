@@ -105,9 +105,9 @@ Os arquivos de rota do Expo Router continuam finos, cada um delegando para a pas
 Portado do template web, adaptado para RN. **Preserve esta estrutura:**
 
 - **`api.ts`** — a instância axios + interceptors. Um interceptor de **request** injeta o token do `expo-secure-store` no header `Authorization` (no web era cookie HTTP-only; no RN o token vai explícito). O interceptor de **response** chama `thenHandler`/`catchHandler`.
-- **`errorHandlers.ts`** — `catchHandler` exibe o toast de erro (mensagem da API → `Erro <status>` → "Erro de comunicação"); `thenHandler` exibe toast de sucesso quando a resposta traz `data.message`. Ambos via `@/lib/toast`. `sendErrorMessage` reporta a `EXPO_PUBLIC_ERROR_LOG_URL` fora do dev (nunca lança).
+- **`errorHandlers.ts`** — `catchHandler` exibe o toast de erro (mensagem da API → `Erro <status>` → "Erro de comunicação"); `thenHandler` exibe toast de sucesso quando a resposta traz `data.message`. Ambos via `@/lib/toast`.
 - **`types.ts`** — shapes parciais de request/response dos interceptors + o type guard `hasResponseMessage`.
-- **`sessionUserRef.ts`** — referência mutável do usuário logado (quebra o ciclo de imports entre `errorHandlers` e o store de sessão); o store mantém sincronizado.
+- **`sessionUserRef.ts`** — referência mutável do usuário logado, para leitura síncrona fora do React sem importar o store de sessão; o store mantém sincronizado.
 - **`index.ts`** — `export { api }`.
 
 O token vive em [`src/services/session/sessionToken.ts`](../src/services/session/sessionToken.ts) (`get/set/clear` sobre `expo-secure-store`).
@@ -217,12 +217,12 @@ Use só onde a latência percebida vale o risco de inconsistência momentânea �
 
 A casca de auth já existe; o **backend concreto é plugável** (por padrão roda em modo fake).
 
-- **Store**: `useSessionStore` (`@/stores/sessionStore`, Zustand) guarda `user` + `status` (`idle`/`validating`/`authenticated`/`unauthenticated`) + `isAuthenticating`, e expõe `validate`/`signIn`/`signUp`/`signOut`. Ele mantém o `sessionUserRef` (usado pelo log de erros) sincronizado.
+- **Store**: `useSessionStore` (`@/stores/sessionStore`, Zustand) guarda `user` + `status` (`idle`/`validating`/`authenticated`/`unauthenticated`) + `isAuthenticating`, e expõe `validate`/`signIn`/`signUp`/`signOut`. Ele mantém o `sessionUserRef` (leitura síncrona fora do React) sincronizado.
 - **Serviço**: `@/services/session/sessionService` — hoje em **modo fake** (aceita qualquer credencial, persiste no secure-store), com a **implementação real comentada** no fim do arquivo. Para plugar o backend: siga as instruções no topo do arquivo e apague `fakeSession.ts`.
 - **Token**: `@/services/session/sessionToken` (`get/set/clear` sobre `expo-secure-store`) — nunca em `AsyncStorage`. O interceptor do `api` injeta no header `Authorization`.
 - **Gate**: o **root `_layout.tsx`** chama `validate()` no boot e, enquanto `idle`/`validating`, mostra `SessionBoot` (indicador de tela cheia — a exceção legítima da regra de loading) no lugar do `Stack`. Validar no root (e não no `(app)`) faz o navegador de rotas montar já num estado definido, sem swap de layout que quebra a tab bar. Resolvida a sessão, o `_layout.tsx` do grupo `(app)`: `unauthenticated` → `<Redirect href="/login" />`; autenticado → renderiza as tabs (`TabBar`).
 - **Grupos**: `(auth)` (público: login/signup) e `(app)` (protegido). O root `_layout.tsx` monta os providers (Query, GestureHandler, SafeArea) + o gate de sessão + `Stack` + `Toaster` + `SystemBarsBackground`.
-- **ErrorBoundary**: o `_layout.tsx` do `(app)` exporta `ErrorBoundary` (usa o `ErrorFallback` global) — toda rota protegida herda o fallback amigável + "Tentar novamente".
+- **ErrorBoundary**: o `_layout.tsx` do `(app)` exporta `ErrorBoundary` (usa o `ErrorFallback` global) — toda rota protegida herda o fallback amigável + "Tentar novamente". Ele também reporta o erro ao PostHog por `reportScreenError` (`@/lib/errorReporting`): um `Error` novo só com nome, código e frames `at ...` da pilha, mais o `$screen_name`; mensagem, `cause` e o objeto original nunca saem. `(auth)` e `+not-found` não têm limite de erro.
 - **Visual (splash + auth)**: o boot mostra o `SessionBoot` como **splash** (`BrandLogo` sobre `AuroraBackground`). Login e signup **não usam `Screen`** — usam o `AuthLayout` (`src/screens/auth/authLayout.tsx`): `AuroraBackground` (brilhos degradê na cor da marca, genéricos, via `expo-linear-gradient`) + cabeçalho + **painel de vidro** (tokens `glassSurface`/`glassBorder`). O rodapé "tem conta? / criar conta" é o `AuthFooter` compartilhado. É a exceção full-bleed à regra "toda tela usa `Screen`". Textos/labels são os que os fluxos Maestro miram — ao mexer, atualize os specs.
 
 ## Estado global
