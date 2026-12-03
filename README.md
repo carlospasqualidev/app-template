@@ -92,3 +92,63 @@ No template, `updates.enabled: false` e a ausência de `updates.url` e de `extra
 ### iOS
 
 O `app.json` ainda não tem o bloco `ios`: faltam o `bundleIdentifier` e o `buildNumber`. Sem o `bundleIdentifier` não dá para gerar build iOS; o `buildNumber` pode continuar fora do `app.json`, porque com `appVersionSource: "remote"` o EAS controla esse número. O identificador é decisão de cada projeto (precisa ser registrado na conta Apple do cliente), por isso o template não define um. Para gerar iOS, adicione `ios.bundleIdentifier`, configure as credenciais da Apple no EAS (`eas credentials`) e gere o build com `eas build --platform ios`.
+
+## Analytics (PostHog)
+
+O template já vem instrumentado com o PostHog (`posthog-react-native`), mas **desligado** até você preencher as variáveis. Esta seção cobre só o app; o back e o front têm as próprias variáveis nos READMEs deles.
+
+### Ligar num projeto novo
+
+1. Crie um projeto no PostHog e copie a chave de API dele e o host da região escolhida.
+2. Preencha no `.env` (o `.env.example` já traz o host de exemplo):
+
+   ```bash
+   EXPO_PUBLIC_POSTHOG_API_KEY=<chave-do-projeto-posthog>
+   EXPO_PUBLIC_POSTHOG_HOST=https://eu.i.posthog.com
+   ```
+
+3. Gere um build novo: as variáveis `EXPO_PUBLIC_*` entram no bundle na hora do build.
+
+O SDK só liga com chave **e** host **e** fora de `__DEV__` (build de produção). Chave sem host, host sem chave ou `__DEV__` deixam o app subindo normalmente, sem enviar nada: é o comportamento esperado, não defeito. Um host que não é URL válida, esse sim, derruba o app no boot com "Variáveis de ambiente inválidas".
+
+### O que já vem pronto
+
+- **Identificação:** no login o app chama `identify` com o `user.id` e só as propriedades `is_internal` e `company_id`, **sem `name` nem `email`**, e registra as duas como super properties; no logout chama `reset`, que as apaga, e registra de novo só as globais do app (`src/lib/analyticsUser.ts`).
+- **Globais:** `app_environment`, `app_platform`, `app_name`, `app_version`, `company_id` e `is_internal`. As quatro primeiras ficam registradas no SDK desde o início e vão em todo evento. `is_internal` e `company_id` são registrados no `identify` e apagados no `reset`: com usuário identificado, todo evento (inclusive `$screen` e `$exception`) leva as duas; sem usuário, nenhuma. `company_id`, `app_environment` e `app_version` saem omitidos quando ausentes ou vazios.
+- **`app_update_id`:** extensão **só do app**, fora da convenção comum dos três templates. É o id do update em execução (`null` sem update) e entra como global.
+- **Telas:** o `ScreenTracker` envia `$screen` a cada troca de tela. O nome é o padrão da rota (`/users/[id]`), sem grupo `(x)` e sem query. Só o valor de segmento `[id]` vai como propriedade; o catch-all `[...x]` **não envia valor** e aparece só no nome. `$pageleave` não existe no app.
+- **Erro de render:** o `ErrorBoundary` de `(app)` reporta a exceção só com nome, código e frames `at ...`, mais o nome da tela; a mensagem nunca sai.
+
+### Como adicionar um evento
+
+1. Declare a constante em `ANALYTICS_EVENTS` (`src/lib/analytics.ts`) e atualize o teste que trava os valores (`src/tests/lib/analytics/analytics.test.ts`). Os nomes são os mesmos nos três templates.
+2. Emita por `captureUserEvent(evento, user)` (`src/lib/analyticsUser.ts`), que monta as propriedades globais a partir do `user`. O `captureAnalyticsEvent` (`@/lib/posthog`) é o nível abaixo: exige as globais completas (`getAnalyticsGlobalProperties()` mais `is_internal`) e não preenche nada.
+3. Nunca chame `posthog.capture` direto: as globais seguem indo (são super properties) e o `before_send` continua valendo, mas você perde a checagem de tipo que barra as chaves proibidas e a amarração do evento ao vocabulário de `ANALYTICS_EVENTS`.
+
+Hoje o evento **não aceita propriedade própria**: a convenção compartilhada (ADA-1.1) admite só as globais. Para enviar uma propriedade específica de um evento, é preciso estender `AnalyticsEventProperties` (`src/lib/analytics.ts`) e o wrapper `captureAnalyticsEvent`.
+
+Eventos que existem: `user_signed_in`, `user_signed_out` e `user_registered`. O `job_executed` existe na constante por paridade com o back, mas nada no app o emite.
+
+### O que não fazer
+
+- Nunca mande estas chaves em propriedade de evento: `password`, `token`, `authorization`, `cpf`, `cnpj`, `email`. O tipo `AnalyticsCapture` recusa a chave em compilação, inclusive por spread, e o `before_send` de `src/lib/posthog.ts` **derruba o evento inteiro** se ela aparecer no primeiro nível de `properties`, `$set` ou `$set_once`, em qualquer caixa.
+- Não use e-mail como identificador: é o `user.id`.
+- Não ligue gravação de sessão sem antes decidir sobre consentimento.
+- Não ponha valor de catch-all, query string nem `error.message` em propriedade.
+
+### Filtro de tráfego interno
+
+A propriedade `is_internal` marca quem tem e-mail `@adasoftwarehouse.com` (`INTERNAL_EMAIL_DOMAIN` em `src/lib/analyticsUser.ts`; um app derivado troca o domínio ali). Não contar esse tráfego nos relatórios é **configuração no projeto PostHog**, não código: nas configurações do projeto, ative o filtro de usuários internos e de teste e crie a regra `is_internal` igual a `true`. Os nomes e a posição dos menus mudam entre versões do PostHog; confira na documentação oficial. O corte vale para quem já se identificou: eventos sem usuário, como o `$screen` de `/login` antes do login, não carregam `is_internal`.
+
+### Canal de erro
+
+A variável `EXPO_PUBLIC_ERROR_LOG_URL` **saiu** e o PostHog assumiu o reporte de erro. Quem migra um projeto que a usava deve removê-la do `.env`.
+
+### Como verificar
+
+Em `__DEV__` nada é enviado, então não procure evento ali. Gere um build de produção (não `__DEV__`) com a chave e o host de um projeto PostHog de teste, entre e saia do app e confira no PostHog os eventos `user_signed_in`, `user_signed_out` e `$screen`. O projeto de teste é do ADA-1.11 (Tester); o template não traz projeto.
+
+### Pontos em aberto
+
+- O `app.json` ainda não tem o bloco `ios`: veja [iOS](#ios).
+- `(auth)` e `+not-found` seguem sem limite de erro: veja o ponto aberto em [Convenções essenciais](#convenções-essenciais).
