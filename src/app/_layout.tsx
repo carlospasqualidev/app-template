@@ -9,6 +9,7 @@ import { SystemBars } from "react-native-edge-to-edge";
 import { useUnistyles } from "react-native-unistyles";
 import { Toaster } from "sonner-native";
 
+import { ScreenTracker } from "@/components/screenTracker";
 import { SessionBoot } from "@/components/sessionBoot";
 import { SystemBarsBackground } from "@/components/systemBars";
 import { useReactQueryFocus } from "@/hooks/useReactQueryFocus";
@@ -50,15 +51,20 @@ export default function RootLayout() {
               {isValidatingSession ? (
                 <SessionBoot />
               ) : (
-                <Stack
-                  screenOptions={{
-                    headerShown: false,
-                    // Fundo da cena = fundo do tema; sem isso, a transição de slide mostra o
-                    // branco padrão do navegador por um frame antes de a tela pintar (flash no
-                    // tema escuro).
-                    contentStyle: { backgroundColor: theme.colors.background },
-                  }}
-                />
+                <>
+                  <Stack
+                    screenOptions={{
+                      headerShown: false,
+                      // Fundo da cena = fundo do tema; sem isso, a transição de slide mostra o
+                      // branco padrão do navegador por um frame antes de a tela pintar (flash no
+                      // tema escuro).
+                      contentStyle: {
+                        backgroundColor: theme.colors.background,
+                      },
+                    }}
+                  />
+                  <ScreenTracker />
+                </>
               )}
               <SystemBarsBackground />
               <Toaster position="top-center" theme="system" richColors />

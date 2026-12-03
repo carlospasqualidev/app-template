@@ -7,12 +7,12 @@ Parte do [`CLAUDE.md`](../../CLAUDE.md), movida de lá sem reescrita: o texto é
 ```
 src/
 ├── app/                 # Expo Router — rotas (arquivos finos que só orquestram)
-│   ├── _layout.tsx      # raiz: providers + gate de sessão (validate/SessionBoot) + Stack + Toaster
+│   ├── _layout.tsx      # raiz: providers + gate de sessão (validate/SessionBoot) + Stack + ScreenTracker + Toaster
 │   ├── (auth)/          # grupo público — _layout (Stack), login, signup
 │   └── (app)/           # grupo protegido — _layout (redirect + tabs + ErrorBoundary), telas
 ├── components/          # componentes próprios (Unistyles; rn-primitives só no checkbox); form/ agrupa o kit
 ├── hooks/               # hooks reutilizáveis
-├── lib/                 # utilidades puras (env, queryClient, toast, getInitials, analytics)
+├── lib/                 # utilidades puras (env, queryClient, toast, getInitials, analytics, screenTracking)
 ├── screens/             # implementação das telas; uma pasta por feature (auth/, showcase/…)
 ├── services/            # acesso a dados — api/ (cliente) e <módulo>/ (chamadas + session)
 ├── stores/              # stores Zustand de client state global (sessão…)
