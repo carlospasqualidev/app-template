@@ -8,6 +8,8 @@ import type { IUser } from "@/types/user/types";
 
 const mockIdentify = jest.fn();
 const mockReset = jest.fn();
+const mockPostHogRegister = jest.fn(() => Promise.resolve());
+const mockUnregister = jest.fn(() => Promise.resolve());
 const mockCaptureAnalyticsEvent = jest.fn();
 const mockRegister = jest.fn(() => Promise.resolve());
 const mockGlobals: {
@@ -28,6 +30,8 @@ jest.mock("@/lib/posthog", () => ({
   posthog: {
     identify: (...args: unknown[]) => mockIdentify(...args),
     reset: () => mockReset(),
+    register: (...args: unknown[]) => mockPostHogRegister(...args),
+    unregister: (...args: unknown[]) => mockUnregister(...args),
   },
   captureAnalyticsEvent: (...args: unknown[]) =>
     mockCaptureAnalyticsEvent(...args),
@@ -51,22 +55,30 @@ describe("analyticsUser", () => {
   });
 
   describe("identifyAnalyticsUser", () => {
-    it("identifica pelo id com is_internal e company_id", () => {
-      identifyAnalyticsUser(baseUser);
+    it("identifica pelo id com is_internal e company_id", async () => {
+      await identifyAnalyticsUser(baseUser);
 
       expect(mockIdentify).toHaveBeenCalledWith(baseUser.id, {
         is_internal: false,
         company_id: baseUser.companyId,
       });
+      expect(mockPostHogRegister).toHaveBeenCalledWith({ is_internal: false });
+      expect(mockPostHogRegister).toHaveBeenCalledWith({
+        company_id: baseUser.companyId,
+      });
+      expect(mockUnregister).not.toHaveBeenCalled();
     });
 
-    it("marca is_internal só no domínio da empresa, sem diferença de caixa", () => {
-      identifyAnalyticsUser({ ...baseUser, email: "Dev@AdaSoftwareHouse.com" });
-      identifyAnalyticsUser({
+    it("marca is_internal só no domínio da empresa, sem diferença de caixa", async () => {
+      await identifyAnalyticsUser({
+        ...baseUser,
+        email: "Dev@AdaSoftwareHouse.com",
+      });
+      await identifyAnalyticsUser({
         ...baseUser,
         email: "dev@adasoftwarehouse.com.br",
       });
-      identifyAnalyticsUser({
+      await identifyAnalyticsUser({
         ...baseUser,
         email: "dev@mail.adasoftwarehouse.com",
       });
@@ -78,16 +90,26 @@ describe("analyticsUser", () => {
       expect(internalFlags).toStrictEqual([true, false, false]);
     });
 
-    it.each([undefined, ""])("omite company_id quando é %p", (companyId) => {
-      identifyAnalyticsUser({ ...baseUser, companyId });
+    it.each([undefined, ""])(
+      "omite company_id quando é %p",
+      async (companyId) => {
+        await identifyAnalyticsUser({ ...baseUser, companyId });
 
-      expect(mockIdentify).toHaveBeenCalledWith(baseUser.id, {
-        is_internal: false,
-      });
-    });
+        expect(mockIdentify).toHaveBeenCalledWith(baseUser.id, {
+          is_internal: false,
+        });
+        expect(mockPostHogRegister).toHaveBeenCalledWith({
+          is_internal: false,
+        });
+        expect(mockPostHogRegister).not.toHaveBeenCalledWith({
+          company_id: expect.anything(),
+        });
+        expect(mockUnregister).toHaveBeenCalledWith("company_id");
+      },
+    );
 
-    it("não envia nome nem e-mail", () => {
-      identifyAnalyticsUser(baseUser);
+    it("não envia nome nem e-mail", async () => {
+      await identifyAnalyticsUser(baseUser);
 
       const serialized = JSON.stringify(mockIdentify.mock.calls);
       expect(serialized).not.toContain(baseUser.name);

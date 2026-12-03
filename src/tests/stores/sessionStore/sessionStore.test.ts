@@ -24,6 +24,8 @@ jest.mock("@/lib/posthog", () => ({
   posthog: {
     identify: (...args: unknown[]) => mockIdentify(...args),
     reset: () => mockReset(),
+    register: () => Promise.resolve(),
+    unregister: () => Promise.resolve(),
   },
   captureAnalyticsEvent: (event: string, properties: Record<string, unknown>) =>
     mockCaptureAnalyticsEvent(event, properties),

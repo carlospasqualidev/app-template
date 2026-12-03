@@ -31,7 +31,7 @@ interface ISessionState {
 async function syncUser(user: IUser | null): Promise<void> {
   sessionUserRef.set(user);
   if (user) {
-    identifyAnalyticsUser(user);
+    await identifyAnalyticsUser(user);
     return;
   }
   await resetAnalyticsUser();

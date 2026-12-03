@@ -25,9 +25,28 @@ function buildUserProperties(user: IUser): AnalyticsUserProperties {
   return properties;
 }
 
-/** Identifica a pessoa no PostHog pelo `user.id` opaco. */
-export function identifyAnalyticsUser(user: IUser): void {
-  posthog.identify(user.id, { ...buildUserProperties(user) });
+/**
+ * Identifica a pessoa no PostHog pelo `user.id` opaco e registra `is_internal` e
+ * `company_id` como super properties, para saírem em todo evento (`$screen` e
+ * `$exception` inclusos). O `reset()` as apaga; o re-registro dos globais do app
+ * não as traz de volta, então o próximo anônimo não herda nenhuma.
+ */
+export async function identifyAnalyticsUser(user: IUser): Promise<void> {
+  const userProperties = buildUserProperties(user);
+  posthog.identify(user.id, { ...userProperties });
+  try {
+    await posthog.register({ is_internal: userProperties.is_internal });
+    if (userProperties.company_id) {
+      await posthog.register({ company_id: userProperties.company_id });
+    } else {
+      await posthog.unregister("company_id");
+    }
+  } catch (error: unknown) {
+    console.warn(
+      "[analytics] Falha ao registrar as propriedades do usuário.",
+      error,
+    );
+  }
 }
 
 /** Libera a identidade e registra de novo os globais, que o `reset()` apaga. */
