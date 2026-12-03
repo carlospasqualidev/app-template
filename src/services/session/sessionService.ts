@@ -35,12 +35,15 @@ function deriveNameFromEmail(email: string): string {
     .trim();
 }
 
+const FAKE_COMPANY_ID = "fake-company";
+
 function buildUser({ name, email }: { name: string; email: string }): IUser {
   return {
     id: `fake-${email.replace(/[^a-zA-Z0-9]/g, "")}`,
     name,
     email,
     image: null,
+    companyId: FAKE_COMPANY_ID,
   };
 }
 
