@@ -48,10 +48,21 @@ const isAnalyticsEnabled =
   Boolean(env.EXPO_PUBLIC_POSTHOG_HOST);
 
 /**
+ * Token usado só com o analytics desligado: com token vazio o SDK faz
+ * `console.error` a cada boot, mesmo com `disabled: true`.
+ */
+const DISABLED_PROJECT_TOKEN = "disabled";
+
+const projectToken =
+  isAnalyticsEnabled && env.EXPO_PUBLIC_POSTHOG_API_KEY
+    ? env.EXPO_PUBLIC_POSTHOG_API_KEY
+    : DISABLED_PROJECT_TOKEN;
+
+/**
  * Cliente PostHog único do app. Desligado (`disabled: true`), não envia nada e
  * todos os métodos viram no-op, então pode ser chamado sem checar o ambiente.
  */
-export const posthog = new PostHog(env.EXPO_PUBLIC_POSTHOG_API_KEY ?? "", {
+export const posthog = new PostHog(projectToken, {
   host: env.EXPO_PUBLIC_POSTHOG_HOST,
   disabled: !isAnalyticsEnabled,
   before_send: dropEventWithForbiddenProperties,

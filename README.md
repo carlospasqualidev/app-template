@@ -49,7 +49,7 @@ src/
 ├── app/         # Expo Router — rotas finas ((auth) público, (app) protegido)
 ├── components/  # componentes próprios (Unistyles; rn-primitives só no checkbox); form/ agrupa o kit
 ├── hooks/       # hooks reutilizáveis
-├── lib/         # utilidades puras (env, queryClient, toast, getInitials)
+├── lib/         # utilidades puras (env, queryClient, toast, getInitials, release) e PostHog (analytics, posthog, analyticsUser, screenTracking, errorReporting)
 ├── screens/     # implementação das telas (uma pasta por feature)
 ├── services/    # api/ (cliente) + <módulo>/ (chamadas + schemas Zod)
 ├── stores/      # Zustand (sessão)
@@ -100,12 +100,14 @@ O template já vem instrumentado com o PostHog (`posthog-react-native`), mas **d
 ### Ligar num projeto novo
 
 1. Crie um projeto no PostHog e copie a chave de API dele e o host da região escolhida.
-2. Preencha no `.env` (o `.env.example` já traz o host de exemplo):
+2. Cadastre as duas variáveis no ambiente do EAS do perfil que vai enviar eventos. O `eas.json` liga cada perfil (`preview`, `production`) ao ambiente de mesmo nome:
 
    ```bash
-   EXPO_PUBLIC_POSTHOG_API_KEY=<chave-do-projeto-posthog>
-   EXPO_PUBLIC_POSTHOG_HOST=https://eu.i.posthog.com
+   eas env:create --environment production --name EXPO_PUBLIC_POSTHOG_API_KEY --value <chave-do-projeto-posthog> --visibility plaintext
+   eas env:create --environment production --name EXPO_PUBLIC_POSTHOG_HOST --value https://eu.i.posthog.com --visibility plaintext
    ```
+
+   Repita com `--environment preview` se o build `preview` também deve enviar, ou cadastre pelo painel do projeto no EAS. Não use a visibilidade `secret`: variável `EXPO_PUBLIC_*` vai em texto no bundle. O `.env` está no `.gitignore` e não sobe para o build do EAS; ele vale só para build local (`expo run:android`), e aí basta preencher as duas variáveis nele (o `.env.example` já traz o host de exemplo). O perfil `development` gera build com `__DEV__`, que nunca envia.
 
 3. Gere um build novo: as variáveis `EXPO_PUBLIC_*` entram no bundle na hora do build.
 

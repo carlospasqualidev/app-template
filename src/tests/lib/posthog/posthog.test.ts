@@ -127,9 +127,33 @@ describe("posthog", () => {
       mockEnv.EXPO_PUBLIC_POSTHOG_HOST = "https://eu.i.posthog.com";
       loadPostHogModule(false);
 
-      expect(mockConstructor).toHaveBeenCalledWith("", expect.anything());
+      expect(mockConstructor).toHaveBeenCalledWith(
+        "disabled",
+        expect.anything(),
+      );
       expect(getClientOptions().disabled).toBe(true);
       expect(mockRegister).not.toHaveBeenCalled();
+    });
+
+    it("sem chave, o SDK real não faz console.error com o token e as opções usados", () => {
+      mockEnv.EXPO_PUBLIC_POSTHOG_HOST = "https://eu.i.posthog.com";
+      loadPostHogModule(false);
+      const [projectToken, options] = mockConstructor.mock.calls[0] as [
+        string,
+        MockPostHogOptions,
+      ];
+      const consoleErrorSpy = jest
+        .spyOn(console, "error")
+        .mockImplementation(() => undefined);
+
+      const RealPostHog = jest.requireActual<
+        typeof import("posthog-react-native")
+      >("posthog-react-native").default;
+      const realClient = new RealPostHog(projectToken, options);
+
+      expect(consoleErrorSpy).not.toHaveBeenCalled();
+      consoleErrorSpy.mockRestore();
+      void realClient.shutdown();
     });
 
     it("fica desligado com chave vazia", () => {
