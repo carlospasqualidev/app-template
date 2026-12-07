@@ -1,29 +1,19 @@
-import { FlashList } from "@shopify/flash-list";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CloudOff, Newspaper, Trash2 } from "lucide-react-native";
-import { useCallback, useState } from "react";
-import { Pressable, View } from "react-native";
-import { StyleSheet, useUnistyles } from "react-native-unistyles";
+import { CloudOff, Newspaper } from "lucide-react-native";
+import { useState } from "react";
 
 import { Button } from "@/components/button";
-import { Card } from "@/components/card";
 import { ConfirmDialog } from "@/components/confirmDialog";
 import { Empty } from "@/components/empty";
 import { Screen } from "@/components/screen";
-import { Text } from "@/components/text";
 import { toast } from "@/lib/toast";
 import { deletePost, getPosts, type Post } from "@/services/posts/postsApi";
 
+import { PostList } from "./postList";
 import { PostListSkeleton } from "./postListSkeleton";
 import { postKeys } from "./queryKeys";
 
-function Separator() {
-  return <View style={styles.separator} />;
-}
-
 export function PostsScreen() {
-  const { theme } = useUnistyles();
-  const iconColor = theme.colors.textMuted;
   const queryClient = useQueryClient();
   const [postToDelete, setPostToDelete] = useState<Post | null>(null);
 
@@ -54,37 +44,6 @@ export function PostsScreen() {
     },
   });
 
-  const renderItem = useCallback(
-    ({ item }: { item: Post }) => {
-      return (
-        <Card>
-          <View style={styles.cardRow}>
-            <Text
-              variant="p2"
-              weight="semibold"
-              numberOfLines={1}
-              style={styles.cardTitle}
-            >
-              {item.title}
-            </Text>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Excluir post"
-              hitSlop={8}
-              onPress={() => setPostToDelete(item)}
-            >
-              <Trash2 size={18} color={iconColor} />
-            </Pressable>
-          </View>
-          <Text variant="p3" color="muted" numberOfLines={2}>
-            {item.body}
-          </Text>
-        </Card>
-      );
-    },
-    [iconColor],
-  );
-
   return (
     <Screen
       title="Feed"
@@ -111,15 +70,11 @@ export function PostsScreen() {
           description="Quando houver conteúdo, ele aparece aqui."
         />
       ) : (
-        <FlashList
-          data={data}
-          renderItem={renderItem}
-          keyExtractor={(item) => String(item.id)}
-          ItemSeparatorComponent={Separator}
-          contentContainerStyle={styles.listContent}
-          onRefresh={() => refetch()}
+        <PostList
+          posts={data}
           refreshing={isRefetching}
-          showsVerticalScrollIndicator={false}
+          onRefresh={refetch}
+          onDeletePress={setPostToDelete}
         />
       )}
 
@@ -141,20 +96,3 @@ export function PostsScreen() {
     </Screen>
   );
 }
-
-const styles = StyleSheet.create((theme, rt) => ({
-  listContent: {
-    paddingBottom: theme.gap(11) + rt.insets.bottom,
-  },
-  separator: {
-    height: theme.gap(1.5),
-  },
-  cardRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: theme.gap(1),
-  },
-  cardTitle: {
-    flex: 1,
-  },
-}));
