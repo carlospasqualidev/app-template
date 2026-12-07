@@ -6,6 +6,10 @@ module.exports = {
   setupFilesAfterEnv: ["<rootDir>/src/tests/setup.ts"],
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/src/$1",
+    // A condição `react-native` do lucide aponta para o build ESM `.mjs`, que o
+    // transform do jest-expo não cobre. O Jest usa o build CJS que o pacote já publica.
+    "^lucide-react-native$":
+      "<rootDir>/node_modules/lucide-react-native/dist/cjs/lucide-react-native.js",
   },
   // Com cache frio (CI, `--clearCache`, primeira execução após instalar), cada
   // worker transpila a árvore do react-native/jest-expo do zero. Os 5s default

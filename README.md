@@ -12,12 +12,18 @@ Template de aplicativo **React Native + Expo** (SDK 56, New Architecture) reutil
 - **Axios** (cliente HTTP com interceptors) • **sonner-native** (toast)
 - **Jest + React Native Testing Library** (unit/integração) • **Maestro** (E2E)
 - ESLint (`eslint-config-expo` + `eslint-plugin-security`) + Prettier + Husky + lint-staged
+- **Node 26 LTS (>= 26.13)** (`.nvmrc` e `engines`) • **pnpm 12** via Corepack
+
+Plataformas: Android e iOS. Web não é suportado (o token de sessão vive no `expo-secure-store`, que não tem web).
 
 O app roda em **development build** (não em Expo Go — Unistyles tem código nativo).
 
 ## Começando
 
+O Node 26 não traz o Corepack: instale-o uma vez com `npm i -g corepack` e o `packageManager` do `package.json` fixa o pnpm.
+
 ```bash
+npm i -g corepack         # uma vez, no Node 26
 pnpm install
 cp .env.example .env      # preencha EXPO_PUBLIC_API_URL
 pnpm exec expo run:android      # gera e instala o dev build (uma vez)
@@ -28,8 +34,8 @@ A sessão vem em **modo fake** (aceita qualquer credencial) — veja como plugar
 
 ## Scripts
 
-| Comando                | O que faz                                                 |
-| ---------------------- | --------------------------------------------------------- |
+| Comando                 | O que faz                                                 |
+| ----------------------- | --------------------------------------------------------- |
 | `pnpm run go`           | Inicia o Metro (`expo start`)                             |
 | `pnpm run dev`          | Gera e roda o dev build Android                           |
 | `pnpm run lint`         | ESLint                                                    |
@@ -41,6 +47,12 @@ A sessão vem em **modo fake** (aceita qualquer credencial) — veja como plugar
 | `pnpm run format`       | Prettier                                                  |
 
 O `pre-commit` roda ESLint + Prettier nos arquivos staged; o `pre-push` roda typecheck + test.
+
+## Atualizar dependências
+
+O `pnpm-workspace.yaml` tem `minimumReleaseAge: 10080`: o pnpm não instala versão publicada há menos de 7 dias. Para um patch de segurança que não pode esperar, adicione a versão exata em `minimumReleaseAgeExclude` (por exemplo `- axios@1.21.2`) e remova a linha depois de 7 dias.
+
+O `node` do `eas.json` (`26.14.0`, igual nos três perfis) **não foi verificado em build EAS**: o build Android deste template roda local, sem EAS.
 
 ## Estrutura
 

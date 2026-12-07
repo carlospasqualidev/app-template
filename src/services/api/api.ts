@@ -1,4 +1,4 @@
-import axios, { type AxiosRequestConfig } from "axios";
+import { create, type AxiosRequestConfig } from "axios";
 
 import { env } from "@/lib/env";
 import { getSessionToken } from "@/services/session/sessionToken";
@@ -6,7 +6,7 @@ import { getSessionToken } from "@/services/session/sessionToken";
 import { catchHandler, thenHandler } from "./errorHandlers";
 
 //#region CONFIG
-const axiosApi = axios.create({
+const axiosApi = create({
   baseURL: env.EXPO_PUBLIC_API_URL,
 });
 

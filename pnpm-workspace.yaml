@@ -3,5 +3,13 @@
 # "build.ninja still dirty after 100 tries"), e o React Native espera as dependências no topo.
 nodeLinker: hoisted
 
+# Supply chain: não instala versão publicada há menos de 7 dias.
+minimumReleaseAge: 10080
+
+# Temporário: versões da ADA-1 com menos de 7 dias. Remover a partir de 09/12/2026.
+minimumReleaseAgeExclude:
+  - posthog-react-native@4.90.1
+  - "@posthog/core@1.69.9"
+
 allowBuilds:
   unrs-resolver: true
