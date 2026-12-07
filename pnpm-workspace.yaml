@@ -1,6 +1,7 @@
 # node_modules plano, como no npm. O layout isolado do pnpm (node_modules/.pnpm/<pacote>@<hash>/...)
 # estoura o limite de caminho do Windows no build C++ das libs nativas (CMake/ninja:
 # "build.ninja still dirty after 100 tries"), e o React Native espera as dependências no topo.
+# Sozinho não basta no RN 0.88 + gesture-handler 3: ver "Build Android no Windows" no README.md.
 nodeLinker: hoisted
 
 # Supply chain: não instala versão publicada há menos de 7 dias.

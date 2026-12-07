@@ -39,6 +39,25 @@ Os fluxos miram por **texto visível / label de acessibilidade** (placeholders d
 - **Prompt de salvar senha (autofill / Samsung Pass)** cobre a tab bar após digitar a senha. O `login.yaml` fecha o diálogo condicionalmente (`when: visible: "Cancelar"`). Alternativa: desligar o autofill no device antes de rodar (`adb shell settings put secure autofill_service null`).
 - Use `extendedWaitUntil` (não `assertVisible` seco) após transições/boot para tolerar o tempo do dev build (bundle frio do Metro).
 
+## Troubleshooting
+
+### Todos os fluxos do dev build falham com `Unable to load script`
+
+Sintoma: o app abre no dev build com a tela vermelha `Unable to load script` e os fluxos falham já no primeiro passo (por exemplo, esperando o e-mail do login).
+
+Causa: os fluxos começam com `launchApp: clearState: true`, que apaga o host do Metro gravado no dev build. Sem ele, o app volta ao padrão do emulador, `10.0.2.2`, e em emulador onde esse endereço não responde (`connect: Network is unreachable`) o bundle nunca carrega.
+
+Contorno (precisa de root no emulador; acrescente `-s <serial>` aos dois comandos se houver mais de um device):
+
+```bash
+adb reverse tcp:8081 tcp:8081
+adb shell su 0 setprop metro.host localhost
+```
+
+O `su` só existe em imagem sem Google Play: use uma imagem Google APIs ou AOSP (ou rode `adb root` antes). Em imagem com Play Store o `setprop` falha com `su: not found`.
+
+O `reverse` leva a porta 8081 do emulador ao Metro do host; a propriedade `metro.host` faz o app procurar o Metro em `localhost`, e sobrevive ao `clearState`. Ela é **volátil**: some no próximo boot do emulador, então repita o `setprop` depois de reiniciá-lo. Com o Metro de pé na 8081 (`pnpm exec expo start`), rode os fluxos de novo. Contra um build release (bundle embutido) isso não é necessário.
+
 ## iOS
 
 O `appId` aqui é o package Android (`com.adalovelace.dev.apptemplate`). Para iOS, defina `ios.bundleIdentifier` no `app.json` e ajuste o `appId` dos fluxos (ou mantenha por plataforma).

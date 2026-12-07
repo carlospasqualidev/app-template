@@ -32,6 +32,20 @@ pnpm exec expo start            # inicia o Metro
 
 A sessão vem em **modo fake** (aceita qualquer credencial) — veja como plugar o backend em `src/services/session/sessionService.ts`.
 
+### Build Android no Windows: `ninja: error: mkdir(...): No such file or directory`
+
+Sintoma: `pnpm exec expo run:android` falha no build nativo (CMake) com `ninja: error: mkdir(CMakeFiles/...): No such file or directory`, em `expo-updates`, `react-native-screens` e no codegen do `react-native-gesture-handler` 3.
+
+Causa: o CMake 3.22.1, padrão do Android Gradle Plugin, traz o ninja 1.10.2, que estoura o limite de caminho do Windows (o caminho passa de 260 caracteres, mesmo com o projeto em `D:\w\a2`). O `nodeLinker: hoisted` do `pnpm-workspace.yaml` encurta os caminhos do `node_modules`, mas já não basta sozinho no RN 0.88 com gesture-handler 3.
+
+Contorno:
+
+1. No Android Studio, em SDK Manager > SDK Tools, instale o **CMake 3.31.6** (ninja 1.12.1; serve qualquer CMake >= 3.31).
+2. Em `android/local.properties`, aponte para ele: `cmake.dir=<caminho do SDK>/cmake/3.31.6` (ex.: `C:/Users/<você>/AppData/Local/Android/Sdk/cmake/3.31.6`). O arquivo é gerado e não é versionado: `expo prebuild` e `--clean` podem recriá-lo, então confira a linha antes de rebuildar.
+3. Ative os caminhos longos no Windows: `LongPathsEnabled=1` em `HKLM\SYSTEM\CurrentControlSet\Control\FileSystem` (PowerShell como administrador: `Set-ItemProperty -Path HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem -Name LongPathsEnabled -Value 1`) e reinicie o terminal.
+
+Os fluxos Maestro sobre o dev build podem exigir ajuste do host do Metro no emulador (quando `10.0.2.2` não responde): ver [`.maestro/README.md`](.maestro/README.md#troubleshooting).
+
 ## Scripts
 
 | Comando                 | O que faz                                                 |
