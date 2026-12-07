@@ -1,5 +1,11 @@
 import { X } from "lucide-react-native";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import {
+  type ComponentRef,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   AccessibilityInfo,
   findNodeHandle,
@@ -43,7 +49,7 @@ export function Modal({
   const { height: windowHeight } = useWindowDimensions();
   const keyboardHeight = useKeyboardHeight();
   const reduceMotion = useReducedMotion();
-  const sheetRef = useRef<View>(null);
+  const sheetRef = useRef<ComponentRef<typeof View>>(null);
 
   const bottomInset = Math.max(insets.bottom, theme.gap(1.5));
   // Ancora a base acima do teclado e reduz a altura para caber no espaço visível.

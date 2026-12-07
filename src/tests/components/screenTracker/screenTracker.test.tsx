@@ -66,7 +66,7 @@ const routes = {
 };
 
 async function renderAt(initialUrl: string) {
-  const result = renderRouter(routes, { initialUrl });
+  const result = await renderRouter(routes, { initialUrl });
   await result.findAllByText("Página");
   return result;
 }
@@ -79,8 +79,8 @@ beforeEach(() => {
 describe("ScreenTracker", () => {
   it("registra cada aba uma vez, pelo padrão da rota e sem o grupo", async () => {
     await renderAt("/");
-    testRouter.push("/explore");
-    testRouter.push("/profile");
+    await testRouter.push("/explore");
+    await testRouter.push("/profile");
 
     expect(mockScreen.mock.calls).toEqual([
       ["/", {}],
@@ -91,8 +91,8 @@ describe("ScreenTracker", () => {
 
   it("A, B, A registra as três telas", async () => {
     await renderAt("/");
-    testRouter.push("/explore");
-    testRouter.back("/");
+    await testRouter.push("/explore");
+    await testRouter.back("/");
 
     expect(mockScreen.mock.calls.map(([name]) => name)).toEqual([
       "/",

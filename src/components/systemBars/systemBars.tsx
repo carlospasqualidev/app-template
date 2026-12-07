@@ -3,7 +3,7 @@ import { View } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 /**
- * Cobre as barras do sistema no edge-to-edge (SDK 57), onde elas são transparentes
+ * Cobre as barras do sistema no edge-to-edge (SDK 58), onde elas são transparentes
  * e o conteúdo desenha atrás:
  *
  * - Topo (status bar): um gradiente na cor de fundo do tema, opaco sobre a área do

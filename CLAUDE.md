@@ -8,7 +8,7 @@ Guia para o Claude trabalhar neste app mobile. Este arquivo traz as regras gerai
 
 ## Stack
 
-React Native + Expo (SDK 57, New Architecture) + TypeScript • Expo Router (file-based) + TanStack Query • Zustand • React Hook Form + Zod • Unistyles (componentes próprios; `@rn-primitives/checkbox` só no checkbox) • Axios • toast (`sonner-native`) • Jest + React Native Testing Library + Maestro (E2E) • ESLint (`eslint-config-expo`) + Prettier + Husky + lint-staged • Node 26 LTS (>= 26.13) + pnpm 12 (Corepack: `npm i -g corepack`).
+React Native + Expo (SDK 58, New Architecture) + TypeScript • Expo Router (file-based) + TanStack Query • Zustand • React Hook Form + Zod • Unistyles (componentes próprios; `@rn-primitives/checkbox` só no checkbox) • Axios • toast (`sonner-native`) • Jest + React Native Testing Library + Maestro (E2E) • ESLint (`eslint-config-expo`) + Prettier + Husky + lint-staged • Node 26 LTS (>= 26.13) + pnpm 12 (Corepack: `npm i -g corepack`).
 
 Plataformas: Android e iOS. Web não é suportado (o token de sessão vive no `expo-secure-store`, que não tem web).
 

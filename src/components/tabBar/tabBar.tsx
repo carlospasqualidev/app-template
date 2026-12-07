@@ -1,10 +1,10 @@
 import { BlurView } from "expo-blur";
-import { type RefObject } from "react";
+import { type ComponentRef, type RefObject } from "react";
 import { View, type ViewProps } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 interface ITabBarBaseProps extends ViewProps {
-  blurTarget?: RefObject<View | null>;
+  blurTarget?: RefObject<ComponentRef<typeof View> | null>;
 }
 
 export function TabBarBase({

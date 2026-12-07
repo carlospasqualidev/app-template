@@ -174,7 +174,10 @@ export function FormSection() {
           name="terms"
           label="Li e aceito os termos de uso."
         />
-        <Button onPress={handleSubmit} loading={form.formState.isSubmitting}>
+        <Button
+          onPress={() => handleSubmit()}
+          loading={form.formState.isSubmitting}
+        >
           Enviar
         </Button>
       </View>

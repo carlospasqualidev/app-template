@@ -1,4 +1,4 @@
-import { type ComponentType, forwardRef } from "react";
+import { type ComponentRef, type ComponentType, forwardRef } from "react";
 import {
   Pressable,
   type PressableProps,
@@ -19,41 +19,42 @@ export interface ITabBarButtonProps {
   style?: StyleProp<ViewStyle>;
 }
 
-export const TabBarButton = forwardRef<View, ITabBarButtonProps>(
-  function TabBarButton(
-    { icon: Icon, label, isFocused = false, onPress, onLongPress, style },
-    ref,
-  ) {
-    const { theme } = useUnistyles();
-    const iconColor = isFocused ? theme.colors.primary : theme.colors.textMuted;
+export const TabBarButton = forwardRef<
+  ComponentRef<typeof View>,
+  ITabBarButtonProps
+>(function TabBarButton(
+  { icon: Icon, label, isFocused = false, onPress, onLongPress, style },
+  ref,
+) {
+  const { theme } = useUnistyles();
+  const iconColor = isFocused ? theme.colors.primary : theme.colors.textMuted;
 
-    return (
-      <Pressable
-        ref={ref}
-        onPress={onPress}
-        onLongPress={onLongPress}
-        accessibilityRole="tab"
-        accessibilityState={{ selected: isFocused }}
-        accessibilityLabel={label}
-        style={[style, styles.button]}
+  return (
+    <Pressable
+      ref={ref}
+      onPress={onPress}
+      onLongPress={onLongPress}
+      accessibilityRole="tab"
+      accessibilityState={{ selected: isFocused }}
+      accessibilityLabel={label}
+      style={[style, styles.button]}
+    >
+      <View
+        collapsable={false}
+        style={[
+          styles.indicator,
+          {
+            backgroundColor: isFocused
+              ? theme.colors.brandSubtle
+              : "transparent",
+          },
+        ]}
       >
-        <View
-          collapsable={false}
-          style={[
-            styles.indicator,
-            {
-              backgroundColor: isFocused
-                ? theme.colors.brandSubtle
-                : "transparent",
-            },
-          ]}
-        >
-          <Icon size={24} color={iconColor} />
-        </View>
-      </Pressable>
-    );
-  },
-);
+        <Icon size={24} color={iconColor} />
+      </View>
+    </Pressable>
+  );
+});
 
 const styles = StyleSheet.create((theme) => ({
   button: {

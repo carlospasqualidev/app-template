@@ -1,6 +1,6 @@
 # App Template
 
-Template de aplicativo **React Native + Expo** (SDK 57, New Architecture) reutilizável entre projetos, partindo do zero — sem biblioteca de UI, com componentes próprios.
+Template de aplicativo **React Native + Expo** (SDK 58, New Architecture) reutilizável entre projetos, partindo do zero — sem biblioteca de UI, com componentes próprios.
 
 > A fonte de verdade de convenções e comportamento é o [`CLAUDE.md`](CLAUDE.md), com os guias de referência em [`docs/`](docs/): [Definition of Done](docs/definition-of-done.md), [guardrails](docs/guardrails.md), [convenções](docs/conventions.md) e [testes](docs/testing-guide.md). Leia-o antes de contribuir.
 

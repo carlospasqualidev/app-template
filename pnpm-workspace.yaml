@@ -13,3 +13,6 @@ minimumReleaseAgeExclude:
 
 allowBuilds:
   unrs-resolver: true
+  # Vem do jest-expo 58 (jest-haste-map 30). O binário pré-compilado chega pelo pacote da
+  # plataforma (@parcel/watcher-win32-x64 etc.); o script só compilaria do fonte.
+  "@parcel/watcher": false

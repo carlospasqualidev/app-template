@@ -51,7 +51,7 @@ export function LoginScreen() {
         placeholder="Sua senha"
       />
 
-      <Button onPress={handleSubmit} loading={isAuthenticating}>
+      <Button onPress={() => handleSubmit()} loading={isAuthenticating}>
         Entrar
       </Button>
 

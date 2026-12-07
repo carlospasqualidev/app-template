@@ -1,4 +1,4 @@
-import { forwardRef } from "react";
+import { type ComponentRef, forwardRef } from "react";
 import { TextInput, type TextInputProps } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
@@ -6,7 +6,10 @@ export interface ITextareaProps extends TextInputProps {
   hasError?: boolean;
 }
 
-export const Textarea = forwardRef<TextInput, ITextareaProps>(function Textarea(
+export const Textarea = forwardRef<
+  ComponentRef<typeof TextInput>,
+  ITextareaProps
+>(function Textarea(
   { hasError = false, editable = true, numberOfLines = 6, style, ...props },
   ref,
 ) {

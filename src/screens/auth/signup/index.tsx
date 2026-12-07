@@ -55,7 +55,7 @@ export function SignupScreen() {
         placeholder="Mínimo de 8 caracteres"
       />
 
-      <Button onPress={handleSubmit} loading={isAuthenticating}>
+      <Button onPress={() => handleSubmit()} loading={isAuthenticating}>
         Criar conta
       </Button>
 
