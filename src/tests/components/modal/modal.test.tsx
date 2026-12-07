@@ -4,8 +4,8 @@ import { Modal } from "@/components/modal";
 import { Text } from "@/components/text";
 
 describe("Modal", () => {
-  it("mostra título e filhos quando visível", () => {
-    render(
+  it("mostra título e filhos quando visível", async () => {
+    await render(
       <Modal visible onClose={jest.fn()} title="Editar perfil">
         <Text>corpo da sheet</Text>
       </Modal>,
@@ -18,7 +18,7 @@ describe("Modal", () => {
   it("fecha pelo botão de fechar", async () => {
     const onClose = jest.fn();
     const user = userEvent.setup();
-    render(
+    await render(
       <Modal visible onClose={onClose} title="Editar perfil">
         <Text>corpo</Text>
       </Modal>,
@@ -29,8 +29,8 @@ describe("Modal", () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it("não renderiza filhos quando fechado", () => {
-    render(
+  it("não renderiza filhos quando fechado", async () => {
+    await render(
       <Modal visible={false} onClose={jest.fn()} title="Editar perfil">
         <Text>corpo</Text>
       </Modal>,

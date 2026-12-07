@@ -7,15 +7,15 @@ jest.mock("expo-router", () => ({
 }));
 
 describe("BackButton", () => {
-  it("é um botão acessível rotulado 'Voltar'", () => {
-    render(<BackButton />);
+  it("é um botão acessível rotulado 'Voltar'", async () => {
+    await render(<BackButton />);
     expect(screen.getByRole("button", { name: "Voltar" })).toBeOnTheScreen();
   });
 
   it("dispara o onPress fornecido", async () => {
     const onPress = jest.fn();
     const user = userEvent.setup();
-    render(<BackButton onPress={onPress} />);
+    await render(<BackButton onPress={onPress} />);
 
     await user.press(screen.getByRole("button", { name: "Voltar" }));
 

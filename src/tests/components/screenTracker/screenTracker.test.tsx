@@ -103,7 +103,7 @@ describe("ScreenTracker", () => {
 
   it("não repete a tela ao re-renderizar com os mesmos params de rota", async () => {
     const result = await renderAt("/explore");
-    act(() => router.setParams({ tab: "recentes" }));
+    await act(() => router.setParams({ tab: "recentes" }));
 
     expect(result.getPathnameWithParams()).toBe("/explore?tab=recentes");
     expect(mockScreen).toHaveBeenCalledTimes(1);
@@ -118,7 +118,7 @@ describe("ScreenTracker", () => {
 
   it("no logout, registra só o login depois da tela de onde saiu", async () => {
     await renderAt("/profile");
-    act(() => useSessionStore.setState({ status: "unauthenticated" }));
+    await act(() => useSessionStore.setState({ status: "unauthenticated" }));
 
     expect(mockScreen.mock.calls).toEqual([
       ["/profile", {}],

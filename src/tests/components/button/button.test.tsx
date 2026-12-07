@@ -7,13 +7,13 @@ function StubIcon() {
 }
 
 describe("Button", () => {
-  it("renderiza o rótulo como botão acessível", () => {
-    render(<Button>Salvar</Button>);
+  it("renderiza o rótulo como botão acessível", async () => {
+    await render(<Button>Salvar</Button>);
     expect(screen.getByRole("button", { name: "Salvar" })).toBeOnTheScreen();
   });
 
-  it("renderiza o ícone à esquerda mantendo o rótulo acessível", () => {
-    render(
+  it("renderiza o ícone à esquerda mantendo o rótulo acessível", async () => {
+    await render(
       <Button icon={StubIcon} onPress={() => {}}>
         Editar
       </Button>,
@@ -24,7 +24,7 @@ describe("Button", () => {
   it("dispara onPress ao tocar", async () => {
     const onPress = jest.fn();
     const user = userEvent.setup();
-    render(<Button onPress={onPress}>Salvar</Button>);
+    await render(<Button onPress={onPress}>Salvar</Button>);
 
     await user.press(screen.getByRole("button", { name: "Salvar" }));
 
@@ -34,7 +34,7 @@ describe("Button", () => {
   it("fica desabilitado e não dispara onPress quando loading", async () => {
     const onPress = jest.fn();
     const user = userEvent.setup();
-    render(
+    await render(
       <Button loading onPress={onPress}>
         Salvar
       </Button>,

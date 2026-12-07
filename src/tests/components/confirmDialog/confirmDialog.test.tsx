@@ -9,8 +9,8 @@ import {
 import { ConfirmDialog } from "@/components/confirmDialog";
 
 describe("ConfirmDialog", () => {
-  it("não renderiza conteúdo quando fechado", () => {
-    render(
+  it("não renderiza conteúdo quando fechado", async () => {
+    await render(
       <ConfirmDialog
         visible={false}
         onClose={jest.fn()}
@@ -21,8 +21,8 @@ describe("ConfirmDialog", () => {
     expect(screen.queryByText("Excluir post")).not.toBeOnTheScreen();
   });
 
-  it("mostra título, descrição e ações quando visível", () => {
-    render(
+  it("mostra título, descrição e ações quando visível", async () => {
+    await render(
       <ConfirmDialog
         visible
         onClose={jest.fn()}
@@ -41,8 +41,8 @@ describe("ConfirmDialog", () => {
     expect(screen.getByRole("button", { name: "Cancelar" })).toBeOnTheScreen();
   });
 
-  it("mantém a ação negativa antes (à esquerda) da positiva, mesmo destrutiva", () => {
-    render(
+  it("mantém a ação negativa antes (à esquerda) da positiva, mesmo destrutiva", async () => {
+    await render(
       <ConfirmDialog
         visible
         onClose={jest.fn()}
@@ -66,7 +66,7 @@ describe("ConfirmDialog", () => {
     const onConfirm = jest.fn().mockResolvedValue(undefined);
     const onClose = jest.fn();
     const user = userEvent.setup();
-    render(
+    await render(
       <ConfirmDialog
         visible
         onClose={onClose}
@@ -86,7 +86,7 @@ describe("ConfirmDialog", () => {
     const onConfirm = jest.fn();
     const onClose = jest.fn();
     const user = userEvent.setup();
-    render(
+    await render(
       <ConfirmDialog
         visible
         onClose={onClose}
@@ -103,7 +103,7 @@ describe("ConfirmDialog", () => {
 
   it("com requireText, habilita o confirmar só ao digitar a palavra", async () => {
     const user = userEvent.setup();
-    render(
+    await render(
       <ConfirmDialog
         visible
         onClose={jest.fn()}

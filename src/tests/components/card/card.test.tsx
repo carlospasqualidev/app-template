@@ -4,8 +4,8 @@ import { Card } from "@/components/card";
 import { Text } from "@/components/text";
 
 describe("Card", () => {
-  it("renderiza os filhos", () => {
-    render(
+  it("renderiza os filhos", async () => {
+    await render(
       <Card>
         <Text>Conteúdo</Text>
       </Card>,
@@ -13,8 +13,8 @@ describe("Card", () => {
     expect(screen.getByText("Conteúdo")).toBeOnTheScreen();
   });
 
-  it("repassa props de View (ex.: accessibilityLabel)", () => {
-    render(
+  it("repassa props de View (ex.: accessibilityLabel)", async () => {
+    await render(
       <Card accessibilityLabel="cartão de resumo">
         <Text>x</Text>
       </Card>,
@@ -22,8 +22,8 @@ describe("Card", () => {
     expect(screen.getByLabelText("cartão de resumo")).toBeOnTheScreen();
   });
 
-  it("renderiza a variante glass", () => {
-    render(
+  it("renderiza a variante glass", async () => {
+    await render(
       <Card variant="glass">
         <Text>vidro</Text>
       </Card>,

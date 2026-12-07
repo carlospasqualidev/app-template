@@ -49,9 +49,9 @@ jest.mock("@/hooks/useReactQueryFocus", () => ({
 describe("RootLayout e ScreenTracker", () => {
   it.each(["idle", "validating"] as const)(
     "com status %s o tracker não é montado",
-    (status) => {
+    async (status) => {
       useSessionStore.setState({ status });
-      render(<RootLayout />);
+      await render(<RootLayout />);
 
       expect(screen.getByText("session-boot")).toBeOnTheScreen();
       expect(screen.queryByText("screen-tracker")).not.toBeOnTheScreen();
@@ -60,9 +60,9 @@ describe("RootLayout e ScreenTracker", () => {
 
   it.each(["authenticated", "unauthenticated"] as const)(
     "com status %s o tracker é montado junto do Stack",
-    (status) => {
+    async (status) => {
       useSessionStore.setState({ status });
-      render(<RootLayout />);
+      await render(<RootLayout />);
 
       expect(screen.getByText("screen-tracker")).toBeOnTheScreen();
       expect(screen.queryByText("session-boot")).not.toBeOnTheScreen();

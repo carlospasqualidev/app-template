@@ -60,7 +60,7 @@ afterEach(() => {
 
 describe("ErrorBoundary de (app)", () => {
   it("mostra o fallback e reporta o erro uma vez, com o nome da tela", async () => {
-    renderRouter(routes, { initialUrl: "/explore" });
+    await renderRouter(routes, { initialUrl: "/explore" });
 
     expect(await screen.findByText("Algo deu errado")).toBeOnTheScreen();
     expect(mockCaptureException).toHaveBeenCalledTimes(1);
@@ -71,7 +71,7 @@ describe("ErrorBoundary de (app)", () => {
   });
 
   it("rota dinâmica leva o padrão, sem o valor", async () => {
-    renderRouter(routes, { initialUrl: "/users/42" });
+    await renderRouter(routes, { initialUrl: "/users/42" });
 
     await screen.findByText("Algo deu errado");
     expect(mockCaptureException.mock.calls[0]?.[1]).toStrictEqual({
@@ -80,29 +80,29 @@ describe("ErrorBoundary de (app)", () => {
   });
 
   it("em StrictMode, o render e o efeito em dobro não repetem o reporte", async () => {
-    renderRouter(routes, { initialUrl: "/explore", wrapper: StrictMode });
+    await renderRouter(routes, { initialUrl: "/explore", wrapper: StrictMode });
 
     await screen.findByText("Algo deu errado");
     expect(mockCaptureException).toHaveBeenCalledTimes(1);
   });
 
   it("Tentar novamente que volta a lançar reporta só o erro novo", async () => {
-    renderRouter(routes, { initialUrl: "/explore" });
+    await renderRouter(routes, { initialUrl: "/explore" });
     await screen.findByText("Algo deu errado");
     expect(mockCaptureException).toHaveBeenCalledTimes(1);
 
-    fireEvent.press(screen.getByText("Tentar novamente"));
+    await fireEvent.press(screen.getByText("Tentar novamente"));
 
     expect(await screen.findByText("Algo deu errado")).toBeOnTheScreen();
     expect(mockCaptureException).toHaveBeenCalledTimes(2);
   });
 
   it("Tentar novamente que dá certo volta para a tela, sem novo reporte", async () => {
-    renderRouter(routes, { initialUrl: "/explore" });
+    await renderRouter(routes, { initialUrl: "/explore" });
     await screen.findByText("Algo deu errado");
 
     renderState.shouldThrow = false;
-    fireEvent.press(screen.getByText("Tentar novamente"));
+    await fireEvent.press(screen.getByText("Tentar novamente"));
 
     expect(await screen.findByText("Página")).toBeOnTheScreen();
     expect(mockCaptureException).toHaveBeenCalledTimes(1);

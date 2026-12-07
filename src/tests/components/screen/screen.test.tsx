@@ -8,8 +8,8 @@ jest.mock("expo-router", () => ({
 }));
 
 describe("Screen", () => {
-  it("renderiza título como cabeçalho, descrição e corpo", () => {
-    render(
+  it("renderiza título como cabeçalho, descrição e corpo", async () => {
+    await render(
       <Screen title="Perfil" description="Gerencie sua conta.">
         <Text>corpo</Text>
       </Screen>,
@@ -20,8 +20,8 @@ describe("Screen", () => {
     expect(screen.getByText("corpo")).toBeOnTheScreen();
   });
 
-  it("mostra o botão de voltar quando showBackButton", () => {
-    render(
+  it("mostra o botão de voltar quando showBackButton", async () => {
+    await render(
       <Screen title="Detalhe" showBackButton>
         <Text>corpo</Text>
       </Screen>,

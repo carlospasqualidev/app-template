@@ -6,7 +6,9 @@ describe("Checkbox", () => {
   it("dispara onCheckedChange ao pressionar", async () => {
     const onCheckedChange = jest.fn();
     const user = userEvent.setup();
-    render(<Checkbox checked={false} onCheckedChange={onCheckedChange} />);
+    await render(
+      <Checkbox checked={false} onCheckedChange={onCheckedChange} />,
+    );
 
     await user.press(screen.getByRole("checkbox"));
 
@@ -16,7 +18,7 @@ describe("Checkbox", () => {
   it("desmarca ao pressionar quando já marcado", async () => {
     const onCheckedChange = jest.fn();
     const user = userEvent.setup();
-    render(<Checkbox checked onCheckedChange={onCheckedChange} />);
+    await render(<Checkbox checked onCheckedChange={onCheckedChange} />);
 
     await user.press(screen.getByRole("checkbox"));
 

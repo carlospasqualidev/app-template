@@ -14,9 +14,10 @@ export function createTestQueryClient(): QueryClient {
 
 /**
  * Renderiza com os providers globais (TanStack Query). Use nos testes que tocam
- * server state; para componentes puros, o `render` direto basta.
+ * server state; para componentes puros, o `render` direto basta. É async, como o
+ * `render` do RNTL 14: use sempre com `await renderWithProviders(...)`.
  */
-export function renderWithProviders(ui: ReactElement) {
+export async function renderWithProviders(ui: ReactElement) {
   const queryClient = createTestQueryClient();
 
   function Wrapper({ children }: { children: ReactNode }) {
@@ -25,5 +26,6 @@ export function renderWithProviders(ui: ReactElement) {
     );
   }
 
-  return { queryClient, ...render(ui, { wrapper: Wrapper }) };
+  const result = await render(ui, { wrapper: Wrapper });
+  return { queryClient, ...result };
 }

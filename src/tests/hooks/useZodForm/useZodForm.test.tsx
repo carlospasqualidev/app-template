@@ -9,7 +9,7 @@ const schema = z.object({
 
 describe("useZodForm", () => {
   it("chama onInvalid com erro em pt-BR quando o valor é inválido", async () => {
-    const { result } = renderHook(() =>
+    const { result } = await renderHook(() =>
       useZodForm(schema, { defaultValues: { email: "" } }),
     );
     const onValid = jest.fn();
@@ -28,7 +28,7 @@ describe("useZodForm", () => {
   });
 
   it("chama onValid com os dados quando válido", async () => {
-    const { result } = renderHook(() =>
+    const { result } = await renderHook(() =>
       useZodForm(schema, { defaultValues: { email: "maria@exemplo.com" } }),
     );
     const onValid = jest.fn();
