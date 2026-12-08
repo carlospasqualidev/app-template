@@ -30,4 +30,22 @@ describe("Card", () => {
     );
     expect(screen.getByText("vidro")).toBeOnTheScreen();
   });
+
+  it("sem accent, não desenha a faixa lateral", async () => {
+    await render(
+      <Card testID="card">
+        <Text>x</Text>
+      </Card>,
+    );
+    expect(screen.getByTestId("card")).not.toHaveStyle({ borderLeftWidth: 4 });
+  });
+
+  it("com accent, desenha a faixa lateral de 4 pt", async () => {
+    await render(
+      <Card testID="card" accent="success">
+        <Text>x</Text>
+      </Card>,
+    );
+    expect(screen.getByTestId("card")).toHaveStyle({ borderLeftWidth: 4 });
+  });
 });

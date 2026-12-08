@@ -48,7 +48,10 @@ const lightTheme = {
     brandForeground: "#FFFFFF",
     background: "#FFFFFF",
     card: "#FFFFFF",
-    border: "#E5E7EB",
+    // Contorno de card e controles: 1.68:1 sobre o card branco (o #E5E7EB anterior dava 1.24:1).
+    border: "#C4C8CE",
+    // Fundo rebaixado sob cards, para o card branco se destacar. `textMuted` sobre ele: 4.58:1 (AA).
+    surface: "#F7F9FC",
     brandSubtle: "#EFE2FA",
     textForeground: "#11181C",
     textMuted: "#6B7280",
@@ -77,7 +80,10 @@ const darkTheme = {
     brandForeground: "#FFFFFF",
     background: "#11181C",
     card: "#1C2127",
-    border: "#2A2F36",
+    // Contorno: 1.55:1 sobre o card e 1.72:1 sobre o background (o #2A2F36 anterior dava 1.20:1).
+    border: "#3A4049",
+    // Entre o background e o card: rebaixa a área sob os cards sem apagar a elevação do card.
+    surface: "#161D22",
     brandSubtle: "#2B1D3A",
     textForeground: "#ECEDEE",
     textMuted: "#9CA3AF",

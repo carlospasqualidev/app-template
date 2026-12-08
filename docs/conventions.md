@@ -384,7 +384,7 @@ const [visible, setVisible] = useState(false);
 </Modal>;
 ```
 
-**Abstrações prontas para compor telas**: `Card` (`@/components/card`, superfície padrão; variante `glass` = superfície translúcida via tokens `glassSurface`/`glassBorder`, para uso **sobre a `AuroraBackground`** — não sobre fundo liso, onde o vidro perde contraste), `Empty` (`@/components/empty`, estado vazio com ícone/título/descrição/ação), `Skeleton` (`@/components/skeleton`), `ConfirmDialog` (`@/components/confirmDialog`), `Badge` (`@/components/badge`, rótulo de status com variantes `default`/`secondary`/`success`/`warning`/`destructive`/`outline`), `Avatar` (`@/components/avatar`, imagem via `expo-image` com fallback de iniciais por `@/lib/getInitials`), `AuroraBackground` (`@/components/auroraBackground`, fundo decorativo com brilhos degradê na cor da marca via `expo-linear-gradient` — genérico e adaptativo) e `BrandLogo` (`@/components/brandLogo`, wordmark da marca). Reuse-as em vez de recriar `View` + estilo solto.
+**Abstrações prontas para compor telas**: `Card` (`@/components/card`, superfície padrão; variante `glass` = superfície translúcida via tokens `glassSurface`/`glassBorder`, para uso **sobre a `AuroraBackground`** — não sobre fundo liso, onde o vidro perde contraste; prop `accent` = faixa lateral esquerda de 4 pt, `none` por padrão, `primary` para destaque da marca e `success`/`warning`/`destructive`/`neutral` para o status do que o card mostra, todas acima de 3:1 sobre o card nos dois temas; como a cor é reforço, o status também vai em texto ou `Badge`), `Empty` (`@/components/empty`, estado vazio com ícone/título/descrição/ação), `Skeleton` (`@/components/skeleton`), `ConfirmDialog` (`@/components/confirmDialog`), `Badge` (`@/components/badge`, rótulo de status com variantes `default`/`secondary`/`success`/`warning`/`destructive`/`outline`), `Avatar` (`@/components/avatar`, imagem via `expo-image` com fallback de iniciais por `@/lib/getInitials`), `AuroraBackground` (`@/components/auroraBackground`, fundo decorativo com brilhos degradê na cor da marca via `expo-linear-gradient` — genérico e adaptativo) e `BrandLogo` (`@/components/brandLogo`, wordmark da marca). Reuse-as em vez de recriar `View` + estilo solto.
 
 **Confirmações de ação** (delete, publicar, arquivar): use o **`ConfirmDialog`** (`@/components/confirmDialog`) — ele fica aberto enquanto o `onConfirm` resolve (botão com loading), fecha em sucesso e permanece aberto se a promise lançar (o erro propaga pra camada de rede, que já mostra o toast). Ref. de uso (com `useMutation` + optimistic update): [`src/screens/posts`](../src/screens/posts).
 
@@ -462,7 +462,8 @@ const lightTheme = {
     brandSubtle: "#EFE2FA", // fundo tênue tonado pela marca (ex.: item selecionado)
     background: "#FFFFFF",
     card: "#FFFFFF",
-    border: "#E5E7EB",
+    border: "#C4C8CE", // 1.68:1 sobre o card
+    surface: "#F7F9FC", // fundo rebaixado sob cards
     textForeground: "#11181C",
     textMuted: "#6B7280",
     primary: lightBrand, // alias da marca — referencia a const, não duplica o valor
@@ -478,7 +479,8 @@ const darkTheme = {
     brandSubtle: "#2B1D3A",
     background: "#11181C",
     card: "#1C2127", // mais claro que background → elevação
-    border: "#2A2F36",
+    border: "#3A4049", // 1.55:1 sobre o card
+    surface: "#161D22", // entre background e card
     textForeground: "#ECEDEE",
     textMuted: "#9CA3AF",
     primary: darkBrand,
@@ -489,7 +491,7 @@ const darkTheme = {
 
 `primary` e demais usos da marca são **aliases** de `brand` — não duplicar o valor. Para trocar a marca num novo projeto, mude apenas `brand` (light + dark). Se houver gráficos, mantenha o ramp de cores harmonizado com o hue da marca.
 
-Além da marca, o tema traz `border` (traços/divisórias e contorno de card) e `brandSubtle` (fundo tênue tonado pela marca — ex.: estado selecionado). O snippet acima é resumido; o tema real (`unistyles.ts`) também tem tokens **semânticos**, cada um com seu `*Foreground`: `secondary` (superfície/botão neutro), `destructive` (ação perigosa), `success` e `warning` (status) — consumidos por `Button` e `Badge`. Ao criar um token novo, adicione-o **nas duas variantes** (light + dark). `gap`, `radius`, `opacity` e `typography` são compartilhados entre os temas via `sharedTokens` — só as cores mudam entre light e dark. Estado desabilitado usa `theme.opacity.disabled` (nunca `opacity: 0.5` solto). Constante de a11y (alvo de toque 44pt / alturas de controle) fica literal de propósito — **não** deve escalar com o tema, senão um ajuste na base quebraria a acessibilidade.
+Além da marca, o tema traz `border` (traços/divisórias e contorno de card; também é o preenchimento do skeleton, do trilho desligado do switch e da alça do modal), `surface` (fundo rebaixado sob uma área de cards, para o card se destacar; `textMuted` sobre ele passa de 4.5:1 nos dois temas) e `brandSubtle` (fundo tênue tonado pela marca — ex.: estado selecionado). O snippet acima é resumido; o tema real (`unistyles.ts`) também tem tokens **semânticos**, cada um com seu `*Foreground`: `secondary` (superfície/botão neutro), `destructive` (ação perigosa), `success` e `warning` (status) — consumidos por `Button` e `Badge`. Ao criar um token novo, adicione-o **nas duas variantes** (light + dark). `gap`, `radius`, `opacity` e `typography` são compartilhados entre os temas via `sharedTokens` — só as cores mudam entre light e dark. Estado desabilitado usa `theme.opacity.disabled` (nunca `opacity: 0.5` solto). Constante de a11y (alvo de toque 44pt / alturas de controle) fica literal de propósito — **não** deve escalar com o tema, senão um ajuste na base quebraria a acessibilidade.
 
 **Curvatura (`theme.radius.*`)**: escala inspirada no shadcn (`--radius` base = `lg` 10px), fonte única de raio do app — `sm 6` (checkbox/skeleton), `md 8` (botões, inputs, badge, controles), `lg 10` (base), `xl 14` (cards/superfícies), `xxl 20` (bottom sheet), `full` (círculos e pílulas: radio, avatar, dia do calendário, indicador da tab bar). **Nunca crave `borderRadius` solto nem repita valor** — use o token; se faltar um degrau, ajuste a escala em `unistyles.ts` (nas duas variantes via `sharedTokens`), não invente número na tela. Círculos genuínos (largura = altura) podem usar `borderRadius: size / 2` quando o tamanho é dinâmico (ex.: `Avatar`).
 

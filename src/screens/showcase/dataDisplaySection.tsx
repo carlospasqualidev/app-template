@@ -3,14 +3,24 @@ import { StyleSheet } from "react-native-unistyles";
 
 import { Avatar } from "@/components/avatar";
 import { Badge } from "@/components/badge";
+import { Card, type CardAccent } from "@/components/card";
+import { Text } from "@/components/text";
 
 import { ShowcaseSection } from "./showcaseSection";
+
+const CARD_ACCENTS: { accent: CardAccent; label: string }[] = [
+  { accent: "primary", label: "Destaque" },
+  { accent: "success", label: "Em dia" },
+  { accent: "warning", label: "Parcial" },
+  { accent: "destructive", label: "Em atraso" },
+  { accent: "neutral", label: "Encerrado" },
+];
 
 export function DataDisplaySection() {
   return (
     <ShowcaseSection
-      title="Badge e Avatar"
-      description="Rótulos de status e avatares com fallback de iniciais."
+      title="Badge, Avatar e Card"
+      description="Rótulos de status, avatares com fallback de iniciais e a faixa lateral do card."
     >
       <View style={styles.row}>
         <Badge>Padrão</Badge>
@@ -29,6 +39,16 @@ export function DataDisplaySection() {
         <Avatar name="João Pereira" size={48} />
         <Avatar name="Ana" size={48} />
       </View>
+      <View style={styles.surface}>
+        <Card>
+          <Text>Sem faixa</Text>
+        </Card>
+        {CARD_ACCENTS.map(({ accent, label }) => (
+          <Card key={accent} accent={accent}>
+            <Text>{label}</Text>
+          </Card>
+        ))}
+      </View>
     </ShowcaseSection>
   );
 }
@@ -39,5 +59,11 @@ const styles = StyleSheet.create((theme) => ({
     flexWrap: "wrap",
     alignItems: "center",
     gap: theme.gap(1),
+  },
+  surface: {
+    gap: theme.gap(1),
+    padding: theme.gap(1.5),
+    borderRadius: theme.radius.xl,
+    backgroundColor: theme.colors.surface,
   },
 }));
