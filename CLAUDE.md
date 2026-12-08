@@ -211,6 +211,12 @@ Toda input com label associada (`placeholder` não é label); interativo é `Pre
 
 ---
 
+## Cor de ícone de ação
+
+Ícone de ação tem a cor do que a ação faz, nunca o cinza por padrão: excluir, remover e sair em `destructive`; bloquear e suspender em `warning`; ativar, aprovar e desbloquear em `success`; a ação principal do fluxo (editar, baixar, adicionar) em `brand`. O cinza (`textMuted`) fica para ação neutra (copiar, tentar de novo, fechar, voltar) e para ícone de navegação ou decorativo. Cor só por token do tema e nunca como único sinal: o rótulo ou o `accessibilityLabel` diz a ação — detalhe em [`docs/claude/ui-telas.md`](docs/claude/ui-telas.md).
+
+---
+
 ## Adaptação a tamanhos de tela e orientação
 
 Não esconda conteúdo por não caber: scroll ou reflow. Respeite a safe area, ponha conteúdo alto em `ScrollView`/`FlashList` respeitando o teclado e adapte tablet e landscape pelos breakpoints do Unistyles, não por `Dimensions` — detalhe em [`docs/claude/ui-telas.md`](docs/claude/ui-telas.md).

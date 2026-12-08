@@ -100,6 +100,24 @@ Os componentes próprios (`src/components/`) dão a base de a11y — papéis, es
 - **Animação respeita redução de movimento**: cheque `AccessibilityInfo.isReduceMotionEnabled()` ou use `useReducedMotion()` do Reanimated e reduza/elimine a animação quando ativo.
 - **Alvo de toque mínimo de 44×44 pt.** Use `hitSlop` quando o visual for menor.
 
+## Cor de ícone de ação
+
+Um ícone cinza numa ação faz o usuário ler o ícone para saber o que ele faz; a cor certa adianta a leitura e avisa o risco antes do toque. Por isso todo ícone de ação tem a cor do que a ação faz:
+
+| Ação | Token | Exemplos |
+| --- | --- | --- |
+| Remove ou encerra algo | `theme.colors.destructive` | Excluir (lixeira), remover, sair da conta, cancelar assinatura |
+| Restringe | `theme.colors.warning` | Bloquear, suspender, arquivar |
+| Libera ou confirma | `theme.colors.success` | Ativar, aprovar, desbloquear |
+| Ação principal do fluxo | `theme.colors.brand` | Editar, baixar, adicionar, compartilhar |
+| Neutra, navegação ou decoração | `theme.colors.textMuted` | Copiar, tentar de novo, fechar (X), voltar, seta de navegação (`ChevronRight`) |
+
+- **Referência no projeto:** a lixeira da lista de posts (`src/screens/posts/postList.tsx`) em `destructive`; o `ProfileMenuItem` com `destructive` (Sair) pinta ícone e rótulo de vermelho, e os demais itens usam `brand` sobre `brandSubtle`.
+- **Cor só por token** (`theme.colors.*`), nunca hex solto. Todos os tons acima passam de 3:1 sobre o `card` nos dois temas (contraste de elemento gráfico, WCAG 1.4.11).
+- **A cor nunca é o único sinal.** O botão-ícone continua com `accessibilityLabel` ("Excluir post"), e a ação destrutiva continua pedindo confirmação (`ConfirmDialog`).
+- **Ícone dentro de botão com variante já colorida** (`Button` `destructive`, `primary`) herda a cor do botão: não pinte de novo.
+- **Ícone de estado vazio ou ilustrativo** (`Empty`) não é ação e segue o padrão do componente.
+
 ## Adaptação a tamanhos de tela e orientação
 
 **Não esconda conteúdo por não caber.** Quando algo não cabe na largura, a solução é **scroll** (vertical na tela, horizontal num container específico) ou **reflow** — não suprimir informação.

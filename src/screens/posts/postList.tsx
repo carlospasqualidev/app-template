@@ -28,7 +28,7 @@ export function PostList({
   onDeletePress,
 }: PostListProps) {
   const { theme } = useUnistyles();
-  const iconColor = theme.colors.textMuted;
+  const deleteIconColor = theme.colors.destructive;
   // O FlashList não pinta itens no 1º frame (mede o layout antes); o skeleton
   // cobre a lista até o `onLoad`. O estado vive aqui para recomeçar a cada
   // montagem da lista (ex.: depois de erro ou de lista vazia).
@@ -53,7 +53,7 @@ export function PostList({
               hitSlop={8}
               onPress={() => onDeletePress(item)}
             >
-              <Trash2 size={18} color={iconColor} />
+              <Trash2 size={18} color={deleteIconColor} />
             </Pressable>
           </View>
           <Text variant="p3" color="muted" numberOfLines={2}>
@@ -62,7 +62,7 @@ export function PostList({
         </Card>
       );
     },
-    [iconColor, onDeletePress],
+    [deleteIconColor, onDeletePress],
   );
 
   return (
