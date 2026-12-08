@@ -51,7 +51,11 @@ export type AnalyticsEventProperties = Record<
   WithoutForbiddenKeys<AnalyticsGlobalProperties>
 >;
 
-/** Captura tipada: amarra o evento às propriedades dele. */
+/**
+ * Função de captura de evento, tipada: amarra o evento às propriedades dele.
+ * O `distinct_id` associado é sempre o `user.id` (UUID v7): nunca e-mail,
+ * nunca um literal como `"anonymous"`.
+ */
 export type AnalyticsCapture = <TEvent extends AnalyticsEventName>(
   event: TEvent,
   properties: AnalyticsEventProperties[TEvent],
