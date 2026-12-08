@@ -1,0 +1,36 @@
+appId: com.adalovelace.dev.apptemplate
+name: R8 - cadastro cria a conta e entra no app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "voce@email.com"
+    timeout: 30000
+- tapOn: "Criar conta"
+- extendedWaitUntil:
+    visible: "Nova conta"
+    timeout: 10000
+- tapOn: "Seu nome"
+- inputText: "Joana Silva"
+- tapOn: "voce@email.com"
+- inputText: "joana@exemplo.com"
+# O teclado cobre o campo de senha (ainda sem foco): fecha, como a pessoa faria.
+- hideKeyboard
+- tapOn: "Mínimo de 8 caracteres"
+- inputText: "senha12345"
+- hideKeyboard
+- tapOn: "Criar conta"
+- extendedWaitUntil:
+    visible: "Componentes"
+    timeout: 20000
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "Cancelar"
+    commands:
+      - tapOn: "Cancelar"
+# O Perfil mostra o nome digitado no cadastro.
+- tapOn: "Perfil"
+- extendedWaitUntil:
+    visible: "Joana Silva"
+    timeout: 15000

@@ -1,0 +1,32 @@
+appId: com.adalovelace.dev.apptemplate
+name: R9 e R13 - modal abre e fecha; formulario do showcase valida no envio
+---
+- runFlow: login.yaml
+# R9: modal abre pelo chip, fecha pelo X e pelo voltar do sistema.
+- scrollUntilVisible:
+    element: "Abrir modal"
+    direction: DOWN
+- tapOn: "Abrir modal"
+- extendedWaitUntil:
+    visible: "Exemplo de modal"
+    timeout: 10000
+- tapOn: "Fechar"
+- extendedWaitUntil:
+    notVisible: "Exemplo de modal"
+    timeout: 10000
+- tapOn: "Abrir modal"
+- extendedWaitUntil:
+    visible: "Exemplo de modal"
+    timeout: 10000
+- back
+- extendedWaitUntil:
+    notVisible: "Exemplo de modal"
+    timeout: 10000
+# R13: "Enviar" com o formulario vazio mostra as mensagens do schema.
+- scrollUntilVisible:
+    element: "Enviar"
+    direction: DOWN
+- tapOn: "Enviar"
+- scrollUntilVisible:
+    element: "Informe seu nome\\."
+    direction: UP
