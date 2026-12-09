@@ -2,8 +2,11 @@ appId: com.adalovelace.dev.apptemplate
 name: Login
 ---
 # Modo fake de sessão: qualquer e-mail válido + senha não-vazia autentica.
-- launchApp:
-    clearState: true
+# Abre o app com a sessão zerada e conecta o dev client ao Metro SEM passar pela lista do
+# launcher (o `clearState` apaga a URL salva). O porquê e os três cenários estão em
+# `shared/openApp.yaml`.
+- runFlow:
+    file: shared/openApp.yaml
 # Espera tolerante ao boot/validação de sessão antes de assertar a tela.
 - extendedWaitUntil:
     visible: "voce@email.com"

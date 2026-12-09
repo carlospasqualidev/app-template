@@ -3,8 +3,11 @@ name: R6 - login valida o e-mail enquanto se digita (mode onChange)
 ---
 # useZodForm usa mode "onChange": a mensagem aparece e some a cada tecla, sem
 # precisar sair do campo nem tocar em "Entrar".
-- launchApp:
-    clearState: true
+# Abre o app com a sessão zerada e conecta o dev client ao Metro SEM passar pela lista do
+# launcher (o `clearState` apaga a URL salva). O porquê e os três cenários estão em
+# `shared/openApp.yaml`.
+- runFlow:
+    file: shared/openApp.yaml
 - extendedWaitUntil:
     visible: "voce@email.com"
     timeout: 30000
