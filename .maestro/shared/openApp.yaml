@@ -1,0 +1,78 @@
+appId: com.adalovelace.dev.apptemplate
+---
+# Abre o app do zero (sessão limpa) e deixa a tela de login por cima. É o único lugar que conhece o
+# dev launcher; os fluxos que precisam de sessão zerada chamam este arquivo.
+# (Pasta `shared/`: o Maestro só roda os fluxos da RAIZ de `.maestro`, então isto não vira um fluxo.)
+#
+# Por que existe: `launchApp: clearState: true` apaga também o estado do DEV CLIENT — a URL do Metro —
+# e o launcher sobe por cima do app. Quando isso acontece, TODOS os fluxos falham com
+# `Assertion is false: "<primeiro texto da tela>" is visible`, o que parece regressão geral e não é.
+#
+# O contorno que existia antes dependia de `adb shell su 0 setprop metro.host localhost`, que exige
+# ROOT e portanto não funciona em aparelho físico nem em imagem com Play Store. Este caminho não
+# depende de root nem da porta: abre o link `exp+apptemplate://expo-development-client/?url=...`, que o
+# próprio dev client trata como "conectar neste servidor", sem scan de rede e sem tocar na lista.
+#
+# `DEV_SERVER_URL` controla os três cenários:
+#   - definido (ex.: `-e DEV_SERVER_URL=http://localhost:8081`): conecta por link. É o caminho recomendado.
+#   - ausente: cai na lista do launcher, como antes.
+#   - vazio (`-e DEV_SERVER_URL=`): não faz nada disso — é para build de preview/produção, que tem o
+#     bundle embutido e não tem launcher.
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      true: '${typeof DEV_SERVER_URL !== "undefined" && DEV_SERVER_URL !== ""}'
+    commands:
+      # O link é um intent entregue UMA vez: se chega antes de o launcher terminar de subir, ele se
+      # perde e o launcher fica parado. Por isso espera-se o launcher aparecer ("Development Build" é o
+      # subtítulo do cabeçalho dele) e o link é reenviado até o launcher SAIR da tela — condição
+      # observável, nunca um `sleep` fixo.
+      - extendedWaitUntil:
+          visible: "Development Build"
+          timeout: 60000
+      - retry:
+          maxRetries: 4
+          commands:
+            - openLink: "exp+apptemplate://expo-development-client/?url=${encodeURIComponent(DEV_SERVER_URL)}"
+            - extendedWaitUntil:
+                notVisible: "Development Build"
+                timeout: 15000
+- runFlow:
+    when:
+      true: '${typeof DEV_SERVER_URL === "undefined"}'
+    commands:
+      - runFlow:
+          when:
+            visible: "Development Build"
+          commands:
+            # A lista só popula depois de um scan de rede — espere, não assuma.
+            - extendedWaitUntil:
+                visible: "http://.*:8081"
+                timeout: 60000
+            - tapOn: "http://.*:8081"
+# Primeiro carregamento depois do `clearState`: o dev client sobe o menu do desenvolvedor
+# ("This is the developer menu… Continue"), que cobre o app e esconde a hierarquia de baixo.
+# Espera-se o menu OU a tela de login (build sem dev client não tem menu), nunca um tempo fixo.
+- runFlow:
+    when:
+      true: '${typeof DEV_SERVER_URL === "undefined" || DEV_SERVER_URL !== ""}'
+    commands:
+      - extendedWaitUntil:
+          visible: "Continue|voce@email.com"
+          timeout: 120000
+      - runFlow:
+          when:
+            visible: "Continue"
+          commands:
+            - tapOn: "Continue"
+            # O "Continue" só fecha o texto de boas-vindas e revela o painel do dev menu
+            # (Reload / Go home / Tools), que segue por cima do app — o back o dispensa.
+            - back
+# Rede de segurança: no emulador o dev build às vezes trava o thread principal no boot (bundle frio)
+# e o Android sobe o diálogo "isn't responding", que cobre a tela. "Wait" deixa o boot terminar.
+- runFlow:
+    when:
+      visible: ".*isn't responding"
+    commands:
+      - tapOn: "Wait"
