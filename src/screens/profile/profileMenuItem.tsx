@@ -42,10 +42,15 @@ function isToggle(
 export function ProfileMenuItem(props: ProfileMenuItemProps) {
   const { theme } = useUnistyles();
   const { icon: Icon, label, description, destructive = false } = props;
-  styles.useVariants({ destructive });
-
-  const iconColor = destructive ? theme.colors.destructive : theme.colors.brand;
   const toggle = isToggle(props);
+  const value = toggle ? undefined : props.value;
+  styles.useVariants({ destructive, hasValue: Boolean(value) });
+
+  // O ícone identifica a linha (navegação), não é ação: cinza, como a seta.
+  // Só a ação destrutiva (sair) ganha a cor do que faz.
+  const iconColor = destructive
+    ? theme.colors.destructive
+    : theme.colors.textMuted;
 
   return (
     <Pressable
@@ -83,16 +88,23 @@ export function ProfileMenuItem(props: ProfileMenuItemProps) {
           <Switch value={props.checked} onValueChange={props.onCheckedChange} />
         </View>
       ) : (
-        <>
-          {props.value ? (
-            <Text variant="p3" color="muted">
-              {props.value}
+        // Valor e seta juntos à direita: o grupo ocupa o que sobra da linha,
+        // só o texto do valor encolhe e trunca, e a seta nunca sai da linha.
+        <View style={styles.trailing}>
+          {value ? (
+            <Text
+              variant="p3"
+              color="muted"
+              numberOfLines={1}
+              style={styles.value}
+            >
+              {value}
             </Text>
           ) : null}
           {props.showChevron === false ? null : (
             <ChevronRight size={18} color={theme.colors.textMuted} />
           )}
-        </>
+        </View>
       )}
     </Pressable>
   );
@@ -116,15 +128,20 @@ const styles = StyleSheet.create((theme) => ({
     borderRadius: theme.radius.full,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: theme.colors.brandSubtle,
-    variants: {
-      destructive: {
-        true: { backgroundColor: theme.colors.secondary },
-      },
-    },
+    backgroundColor: theme.colors.secondary,
   },
   texts: {
-    flex: 1,
+    variants: {
+      // Com valor à direita, o rótulo fica na largura natural (até 60% da
+      // linha) e é o valor que ocupa o resto e trunca: o rótulo nunca quebra
+      // no meio da palavra para abrir espaço ao valor. Sem valor, o rótulo
+      // ocupa a linha. O flex: 1 fica só no caso sem valor porque, na base,
+      // ele vence o flexShrink do variant e o rótulo volta a encolher.
+      hasValue: {
+        true: { flexShrink: 0, maxWidth: "60%" },
+        false: { flex: 1 },
+      },
+    },
   },
   label: {
     variants: {
@@ -132,5 +149,19 @@ const styles = StyleSheet.create((theme) => ({
         true: { color: theme.colors.destructive },
       },
     },
+  },
+  trailing: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "flex-end",
+    gap: theme.gap(1),
+    variants: {
+      hasValue: {
+        true: { flex: 1 },
+      },
+    },
+  },
+  value: {
+    flexShrink: 1,
   },
 }));

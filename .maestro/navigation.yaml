@@ -6,7 +6,7 @@ name: Navegação entre abas
 # então use `.*` para casar descrições parciais.
 - tapOn: "Feed"
 - extendedWaitUntil:
-    visible: "Lista com TanStack Query.*"
+    visible: "Novidades da sua equipe\\."
     timeout: 15000
 - tapOn: "Perfil"
 - extendedWaitUntil:

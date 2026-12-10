@@ -59,7 +59,7 @@ export function LoginScreen() {
         <Button
           variant="link"
           size="sm"
-          onPress={() => toast.info("Recuperação de senha em breve.")}
+          onPress={() => toast.info("Disponível em breve.")}
         >
           Esqueci a senha
         </Button>

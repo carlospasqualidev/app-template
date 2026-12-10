@@ -32,6 +32,8 @@ export interface IDatePickerProps {
   placeholder?: string;
   disabled?: boolean;
   hasError?: boolean;
+  /** Nome lido pelo leitor de tela (o rótulo do campo). */
+  accessibilityLabel?: string;
   /** Default: 1º/jan de (ano atual - 100). */
   minimumDate?: Date;
   /** Default: 31/dez de (ano atual + 50). */
@@ -64,6 +66,7 @@ function DateInput({
   placeholder = "DD/MM/AAAA",
   disabled = false,
   hasError = false,
+  accessibilityLabel,
   minimumDate,
   maximumDate,
 }: DateInputProps) {
@@ -104,6 +107,7 @@ function DateInput({
         maxLength={10}
         editable={!disabled}
         hasError={hasError}
+        accessibilityLabel={accessibilityLabel}
         style={styles.input}
       />
       <Pressable
@@ -124,7 +128,7 @@ function DateInput({
       <Modal
         visible={isOpen}
         onClose={() => setIsOpen(false)}
-        title="Selecionar data"
+        title="Selecione a data"
       >
         <Calendar
           value={value}
@@ -145,9 +149,10 @@ function NativeDateTimeInput({
   value,
   onChange,
   mode,
-  placeholder = "Selecionar",
+  placeholder = "Selecione",
   disabled = false,
   hasError = false,
+  accessibilityLabel,
   minimumDate,
   maximumDate,
 }: NativeDateTimeInputProps) {
@@ -195,6 +200,10 @@ function NativeDateTimeInput({
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ disabled }}
+        accessibilityLabel={accessibilityLabel}
+        accessibilityValue={{
+          text: value ? formatValue(value, mode) : placeholder,
+        }}
         disabled={disabled}
         onPress={handleOpen}
         style={styles.trigger}

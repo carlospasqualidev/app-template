@@ -34,7 +34,7 @@ Ou pelo script: `pnpm run test:e2e`.
 
 Os fluxos miram por **texto visível / label de acessibilidade** (placeholders dos inputs, rótulos de aba, títulos de tela) — o mesmo caminho do leitor de tela. Ao mudar textos da UI, atualize os specs.
 
-- **Maestro faz match COMPLETO do texto (regex ancorado)**, não "contém". Para casar uma descrição parcial (ex.: título "Feed" com descrição "Lista com TanStack Query + FlashList + skeleton."), use `.*`: `visible: "Lista com TanStack Query.*"`.
+- **Maestro faz match COMPLETO do texto (regex ancorado)**, não "contém". Para casar uma descrição parcial (ex.: título "Componentes" com descrição "Playground para implementar e testar os componentes do template."), use `.*`: `visible: "Playground para implementar.*"`. Ponto final e outros metacaracteres no texto exato precisam de escape: `"Novidades da sua equipe\."`.
 - **Título de tela ≠ rótulo do botão.** Se o título e o CTA tiverem o mesmo texto (ex.: tela "Entrar" + botão "Entrar"), o `tapOn` acerta o título (topo) e não o botão. Por isso o login usa título "Bem-vindo" e botão "Entrar".
 - **Prompt de salvar senha (autofill / Samsung Pass)** cobre a tab bar após digitar a senha. O `login.yaml` fecha o diálogo condicionalmente (`when: visible: "Cancelar"`). Alternativa: desligar o autofill no device antes de rodar (`adb shell settings put secure autofill_service null`).
 - Use `extendedWaitUntil` (não `assertVisible` seco) após transições/boot para tolerar o tempo do dev build (bundle frio do Metro).

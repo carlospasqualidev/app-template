@@ -19,13 +19,13 @@ const sharedTokens = {
   typography: {
     h1: {
       fontSize: 36,
-      lineHeight: 40,
+      lineHeight: 46,
       fontWeight: "800" as const,
       letterSpacing: -0.5,
     },
     h2: {
       fontSize: 30,
-      lineHeight: 36,
+      lineHeight: 38,
       fontWeight: "600" as const,
       letterSpacing: -0.4,
     },

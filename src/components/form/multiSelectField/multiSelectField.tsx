@@ -43,6 +43,7 @@ export function MultiSelectField<TForm extends FieldValues>(
         value={value}
         onValueChange={onChange}
         hasError={Boolean(error)}
+        accessibilityLabel={label}
         {...config}
       />
     </Field>

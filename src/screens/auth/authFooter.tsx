@@ -27,6 +27,7 @@ export function AuthFooter({ prompt, actionLabel, onPress }: IAuthFooterProps) {
 const styles = StyleSheet.create((theme) => ({
   footer: {
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "center",
     justifyContent: "center",
     gap: theme.gap(0.5),

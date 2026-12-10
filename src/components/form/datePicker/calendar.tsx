@@ -61,51 +61,52 @@ export function Calendar({
 
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
+      {/* Mês e ano em linha própria, acima das setas: entre os quatro botões,
+          o nome do mês quebrava no meio da palavra em tela estreita. */}
+      <Text variant="p2" weight="semibold" align="center">
+        {monthLabel}
+      </Text>
+
+      <View style={styles.nav}>
         <View style={styles.navGroup}>
           <Button
             variant="ghost"
             size="icon"
+            accessibilityLabel="Ano anterior"
             disabled={!canGoBack}
             onPress={() => navigate(-12)}
           >
-            <ChevronsLeft size={18} color={theme.colors.textForeground} />
+            <ChevronsLeft size={18} color={theme.colors.textMuted} />
           </Button>
           <Button
             variant="ghost"
             size="icon"
+            accessibilityLabel="Mês anterior"
             disabled={!canGoBack}
             onPress={() => navigate(-1)}
           >
-            <ChevronLeft size={18} color={theme.colors.textForeground} />
+            <ChevronLeft size={18} color={theme.colors.textMuted} />
           </Button>
         </View>
-
-        <Text
-          variant="p2"
-          weight="semibold"
-          align="center"
-          style={styles.month}
-        >
-          {monthLabel}
-        </Text>
 
         <View style={styles.navGroup}>
           <Button
             variant="ghost"
             size="icon"
+            accessibilityLabel="Próximo mês"
             disabled={!canGoForward}
             onPress={() => navigate(1)}
           >
-            <ChevronRight size={18} color={theme.colors.textForeground} />
+            <ChevronRight size={18} color={theme.colors.textMuted} />
           </Button>
           <Button
             variant="ghost"
             size="icon"
+            accessibilityLabel="Próximo ano"
             disabled={!canGoForward}
             onPress={() => navigate(12)}
           >
-            <ChevronsRight size={18} color={theme.colors.textForeground} />
+            <ChevronsRight size={18} color={theme.colors.textMuted} />
           </Button>
         </View>
       </View>
@@ -131,6 +132,8 @@ export function Calendar({
                 accessibilityRole="button"
                 accessibilityState={{ selected, disabled }}
                 accessibilityLabel={`${day.date.getDate()}`}
+                // O círculo tem 36; o hitSlop completa o alvo de 44.
+                hitSlop={theme.gap(0.5)}
                 disabled={disabled}
                 onPress={() => onSelect(startOfDay(day.date))}
                 style={[
@@ -159,18 +162,12 @@ const styles = StyleSheet.create((theme) => ({
   container: {
     gap: theme.gap(1),
   },
-  header: {
+  nav: {
     flexDirection: "row",
-    alignItems: "center",
     justifyContent: "space-between",
-    gap: theme.gap(1),
   },
   navGroup: {
     flexDirection: "row",
-    alignItems: "center",
-  },
-  month: {
-    flex: 1,
   },
   weekRow: {
     flexDirection: "row",

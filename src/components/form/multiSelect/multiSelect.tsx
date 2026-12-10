@@ -22,6 +22,8 @@ export interface IMultiSelectProps {
   searchable?: boolean;
   disabled?: boolean;
   hasError?: boolean;
+  /** Nome do gatilho para o leitor de tela (o rótulo do campo); sem ele, vale o `title`. */
+  accessibilityLabel?: string;
 }
 
 export function MultiSelect({
@@ -33,6 +35,7 @@ export function MultiSelect({
   searchable = false,
   disabled = false,
   hasError = false,
+  accessibilityLabel,
 }: IMultiSelectProps) {
   const { theme } = useUnistyles();
   const [isOpen, setIsOpen] = useState(false);
@@ -69,7 +72,10 @@ export function MultiSelect({
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ disabled }}
-        accessibilityLabel={title}
+        accessibilityLabel={accessibilityLabel ?? title}
+        accessibilityValue={{
+          text: selectedLabels.length ? selectedLabels.join(", ") : placeholder,
+        }}
         disabled={disabled}
         onPress={() => setIsOpen(true)}
         style={styles.trigger}

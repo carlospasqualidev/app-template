@@ -22,7 +22,8 @@ export function PasswordInput({ style, ...props }: IPasswordInputProps) {
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={isVisible ? "Ocultar senha" : "Mostrar senha"}
-        hitSlop={8}
+        // Ícone de 18 + 13 de cada lado = alvo de 44.
+        hitSlop={13}
         onPress={() => setIsVisible((current) => !current)}
         style={styles.toggle}
       >

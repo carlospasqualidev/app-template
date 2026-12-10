@@ -7,7 +7,7 @@ name: Excluir post (ConfirmDialog)
 - runFlow: login.yaml
 - tapOn: "Feed"
 - extendedWaitUntil:
-    visible: "Lista com TanStack Query.*"
+    visible: "Novidades da sua equipe\\."
     timeout: 15000
 # Abre o diálogo pelo primeiro botão de excluir (há um por card).
 - tapOn:
@@ -21,7 +21,7 @@ name: Excluir post (ConfirmDialog)
 - extendedWaitUntil:
     notVisible: "Cancelar"
     timeout: 10000
-# Reabre e confirma: "Excluir" (match exato) mira só o botão, não o título "Excluir post".
+# Reabre e confirma: "Excluir" (match exato) mira só o botão, não o título "Excluir post?".
 - tapOn:
     text: "Excluir post"
     index: 0

@@ -28,6 +28,7 @@ Se a resposta não é #1 ou #2, a `View` não deveria estar lá. Lembre que **Re
 - **Prefira estilo no elemento certo**, não num wrapper criado pra isso. Se precisa de margem num botão, ajuste o `gap` do pai ou o estilo do próprio botão.
 - **Texto sempre dentro de `<Text>`.** String solta dentro de `<View>` quebra no RN.
 - **Não comente o que o JSX já diz.** Componente bem nomeado dispensa `{/* Header */}` em cima de `<Header />`.
+- **Rótulo de grupo de lista** (o título de cada `ProfileMenuSection`, "Conta", "Segurança"): `p3`, `color="muted"`, `weight="semibold"`, com `accessibilityRole="header"`. Não é o "título de seção" `h2` da tabela de Tipografia: dentro de uma tela cujo título já é `h2` (`Screen`), um `h2` por grupo quebraria a regra de hierarquia; o rótulo de grupo é menor que tudo o que agrupa.
 
 ### Exemplo
 
@@ -110,9 +111,9 @@ Um ícone cinza numa ação faz o usuário ler o ícone para saber o que ele faz
 | Restringe | `theme.colors.warning` | Bloquear, suspender, arquivar |
 | Libera ou confirma | `theme.colors.success` | Ativar, aprovar, desbloquear |
 | Ação principal do fluxo | `theme.colors.brand` | Editar, baixar, adicionar, compartilhar |
-| Neutra, navegação ou decoração | `theme.colors.textMuted` | Copiar, tentar de novo, fechar (X), voltar, seta de navegação (`ChevronRight`) |
+| Neutra, navegação ou decoração | `theme.colors.textMuted` | Copiar, tentar de novo, fechar (X), voltar, setas de navegação (`ChevronRight`, setas do calendário), ícone que identifica um item de menu de navegação |
 
-- **Referência no projeto:** a lixeira da lista de posts (`src/screens/posts/postList.tsx`) em `destructive`; o `ProfileMenuItem` com `destructive` (Sair) pinta ícone e rótulo de vermelho, e os demais itens usam `brand` sobre `brandSubtle`.
+- **Referência no projeto:** a lixeira da lista de posts (`src/screens/posts/postList.tsx`) em `destructive`; o `ProfileMenuItem` com `destructive` (Sair) pinta ícone e rótulo de vermelho; os demais itens são navegação, não ação, e usam `textMuted` sobre `secondary`, como a seta; o X do `Modal`, o `BackButton` e as setas do calendário em `textMuted`.
 - **Cor só por token** (`theme.colors.*`), nunca hex solto. Todos os tons acima passam de 3:1 sobre o `card` nos dois temas (contraste de elemento gráfico, WCAG 1.4.11).
 - **A cor nunca é o único sinal.** O botão-ícone continua com `accessibilityLabel` ("Excluir post"), e a ação destrutiva continua pedindo confirmação (`ConfirmDialog`).
 - **Ícone dentro de botão com variante já colorida** (`Button` `destructive`, `primary`) herda a cor do botão: não pinte de novo.
@@ -131,7 +132,7 @@ Um ícone cinza numa ação faz o usuário ler o ícone para saber o que ele faz
 
 **Ao tocar num campo que abre o teclado (texto, senha, data digitada, área de texto), a tela rola até ele e o deixa visível acima do teclado**, com folga, como nos apps de referência. O teclado nunca cobre o campo em edição nem o erro de validação logo abaixo dele.
 
-- **Quem resolve é o scroller, não a tela.** O `Screen` (com `scrollable`, o padrão) e o `AuthLayout` usam o `KeyboardAwareScrollView` do `react-native-keyboard-controller` (provider `KeyboardProvider` no layout raiz), com `bottomOffset={theme.gap(3)}`. Campo dentro deles já ganha o comportamento: não faça `scrollTo` à mão nem meça o input na tela.
+- **Quem resolve é o scroller, não a tela.** O `Screen` (com `scrollable`, o padrão) e o `AuthLayout` usam o `KeyboardAwareScrollView` do `react-native-keyboard-controller` (provider `KeyboardProvider` no layout raiz), com `bottomOffset={theme.gap(5)}` (40: cobre a mensagem de erro sob o campo, 6 de gap + 20 de linha, ainda com fonte em 1.3, e deixa folga). Campo dentro deles já ganha o comportamento: não faça `scrollTo` à mão nem meça o input na tela.
 - **Scroller próprio com campo de texto** (tela com `scrollable={false}` que tem formulário, lista com campo editável): use o `KeyboardAwareScrollView` da mesma biblioteca, com o mesmo `bottomOffset`, em vez de `ScrollView`, e mantenha `keyboardShouldPersistTaps="handled"` para o toque num botão não só fechar o teclado.
 - **Não use `KeyboardAvoidingView`** em tela nova: no Android com edge-to-edge ele não acompanha o teclado de forma confiável e não rola até o campo.
 - **Exceção: o `Modal` (bottom sheet)** já sobe acima do teclado e encolhe para o espaço visível (`useKeyboardHeight`); o corpo dele rola normalmente.

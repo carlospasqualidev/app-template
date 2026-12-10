@@ -177,6 +177,7 @@ export function ProfileScreen() {
         onClose={() => setSignOutVisible(false)}
         onConfirm={() => signOut()}
         title="Sair da conta?"
+        description="Você precisará entrar de novo para acessar o app."
         confirmLabel="Sair"
         destructive
       />

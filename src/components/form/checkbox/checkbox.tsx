@@ -6,12 +6,15 @@ export interface ICheckboxProps {
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
   disabled?: boolean;
+  /** Nome lido pelo leitor de tela (o rótulo do campo). */
+  accessibilityLabel?: string;
 }
 
 export function Checkbox({
   checked,
   onCheckedChange,
   disabled = false,
+  accessibilityLabel,
 }: ICheckboxProps) {
   const { theme } = useUnistyles();
   styles.useVariants({ checked, disabled });
@@ -21,6 +24,7 @@ export function Checkbox({
       checked={checked}
       onCheckedChange={onCheckedChange}
       disabled={disabled}
+      accessibilityLabel={accessibilityLabel}
       hitSlop={16}
       style={styles.root}
     >

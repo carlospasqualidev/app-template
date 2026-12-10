@@ -32,7 +32,11 @@ export function CheckboxField<TForm extends FieldValues>(
   ): ReactElement => (
     <View style={styles.container}>
       <View style={styles.row}>
-        <Checkbox checked={checked} onCheckedChange={onChange} />
+        <Checkbox
+          checked={checked}
+          onCheckedChange={onChange}
+          accessibilityLabel={label}
+        />
         <Pressable
           accessible={false}
           onPress={() => onChange(!checked)}

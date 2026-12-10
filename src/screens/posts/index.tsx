@@ -47,7 +47,7 @@ export function PostsScreen() {
   return (
     <Screen
       title="Feed"
-      description="Lista com TanStack Query + FlashList + skeleton."
+      description="Novidades da sua equipe."
       scrollable={false}
     >
       {isPending ? (
@@ -86,9 +86,11 @@ export function PostsScreen() {
             await deleteMutation.mutateAsync(postToDelete.id);
           }
         }}
-        title="Excluir post"
+        title="Excluir post?"
         description={
-          postToDelete ? `Excluir "${postToDelete.title}"?` : undefined
+          postToDelete
+            ? `O post "${postToDelete.title}" será excluído.`
+            : undefined
         }
         confirmLabel="Excluir"
         destructive

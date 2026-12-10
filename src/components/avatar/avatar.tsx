@@ -37,7 +37,12 @@ export function Avatar({ name, uri, size = 40 }: IAvatarProps) {
       ) : (
         <Text
           weight="semibold"
-          style={[styles.initials, { fontSize: size * 0.4 }]}
+          // A altura de linha acompanha a fonte proporcional; a do `p2` (24)
+          // cortaria as iniciais nos avatares grandes.
+          style={[
+            styles.initials,
+            { fontSize: size * 0.4, lineHeight: size * 0.5 },
+          ]}
         >
           {initials}
         </Text>

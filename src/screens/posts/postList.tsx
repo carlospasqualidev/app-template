@@ -42,7 +42,7 @@ export function PostList({
             <Text
               variant="p2"
               weight="semibold"
-              numberOfLines={1}
+              numberOfLines={2}
               style={styles.cardTitle}
             >
               {item.title}
@@ -50,7 +50,8 @@ export function PostList({
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Excluir post"
-              hitSlop={8}
+              // Ícone de 18 + 13 de cada lado = alvo de 44.
+              hitSlop={13}
               onPress={() => onDeletePress(item)}
             >
               <Trash2 size={18} color={deleteIconColor} />

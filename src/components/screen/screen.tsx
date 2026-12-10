@@ -62,9 +62,10 @@ export function Screen({
     <View style={styles.container}>
       {scrollable ? (
         // Rola até o campo focado e o mantém acima do teclado (ver "Teclado e
-        // foco em campos" em docs/claude/ui-telas.md).
+        // foco em campos" em docs/claude/ui-telas.md). O offset cobre a
+        // mensagem de erro sob o campo, inclusive com fonte ampliada.
         <KeyboardAwareScrollView
-          bottomOffset={theme.gap(3)}
+          bottomOffset={theme.gap(5)}
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={showsVerticalScrollIndicator}

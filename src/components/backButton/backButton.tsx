@@ -18,7 +18,7 @@ export function BackButton({ onPress }: IBackButtonProps) {
       accessibilityLabel="Voltar"
       style={styles.button}
     >
-      <ChevronLeft size={24} color={theme.colors.textForeground} />
+      <ChevronLeft size={24} color={theme.colors.textMuted} />
     </Pressable>
   );
 }

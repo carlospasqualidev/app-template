@@ -36,6 +36,7 @@ export function DateField<TForm extends FieldValues>(
         value={value}
         onChange={onChange}
         hasError={Boolean(error)}
+        accessibilityLabel={label}
         {...config}
       />
     </Field>

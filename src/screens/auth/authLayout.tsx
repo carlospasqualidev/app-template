@@ -25,7 +25,7 @@ export function AuthLayout({ title, subtitle, children }: IAuthLayoutProps) {
   return (
     <SafeAreaView style={styles.safe}>
       <KeyboardAwareScrollView
-        bottomOffset={theme.gap(3)}
+        bottomOffset={theme.gap(5)}
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}

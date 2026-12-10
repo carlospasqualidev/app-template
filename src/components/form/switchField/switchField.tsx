@@ -40,7 +40,11 @@ export function SwitchField<TForm extends FieldValues>(
             </Text>
           ) : null}
         </View>
-        <Switch value={value} onValueChange={onChange} />
+        <Switch
+          value={value}
+          onValueChange={onChange}
+          accessibilityLabel={label}
+        />
       </View>
       {error ? (
         <Text variant="p3" style={styles.error}>

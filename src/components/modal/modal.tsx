@@ -168,7 +168,7 @@ export function Modal({
               hitSlop={theme.gap(1)}
               style={styles.close}
             >
-              <X size={18} color={theme.colors.textForeground} />
+              <X size={18} color={theme.colors.textMuted} />
             </Pressable>
           </View>
 
@@ -226,7 +226,8 @@ const styles = StyleSheet.create((theme) => ({
     minWidth: 36,
     minHeight: 36,
     borderRadius: theme.radius.full,
-    backgroundColor: theme.colors.border,
+    // `secondary` (não `border`) para o X em `textMuted` passar de 3:1 no claro.
+    backgroundColor: theme.colors.secondary,
   },
   body: {
     gap: theme.gap(2.5),

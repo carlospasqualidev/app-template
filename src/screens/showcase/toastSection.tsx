@@ -1,7 +1,7 @@
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
-import { Text } from "@/components/text";
+import { Button } from "@/components/button";
 import { toast } from "@/lib/toast";
 
 import { ShowcaseSection } from "./showcaseSection";
@@ -30,16 +30,9 @@ export function ToastSection() {
     >
       <View style={styles.row}>
         {TRIGGERS.map(({ label, onPress }) => (
-          <Pressable
-            key={label}
-            onPress={onPress}
-            accessibilityRole="button"
-            style={styles.chip}
-          >
-            <Text variant="p3" weight="medium">
-              {label}
-            </Text>
-          </Pressable>
+          <Button key={label} variant="outline" size="sm" onPress={onPress}>
+            {label}
+          </Button>
         ))}
       </View>
     </ShowcaseSection>
@@ -51,14 +44,5 @@ const styles = StyleSheet.create((theme) => ({
     flexDirection: "row",
     flexWrap: "wrap",
     gap: theme.gap(1),
-  },
-  chip: {
-    minHeight: 44,
-    justifyContent: "center",
-    paddingVertical: theme.gap(1),
-    paddingHorizontal: theme.gap(1.5),
-    borderRadius: theme.radius.md,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
   },
 }));

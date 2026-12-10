@@ -22,6 +22,8 @@ export interface ISelectProps {
   searchable?: boolean;
   disabled?: boolean;
   hasError?: boolean;
+  /** Nome do gatilho para o leitor de tela (o rótulo do campo); sem ele, vale o `title`. */
+  accessibilityLabel?: string;
 }
 
 export function Select({
@@ -33,6 +35,7 @@ export function Select({
   searchable = false,
   disabled = false,
   hasError = false,
+  accessibilityLabel,
 }: ISelectProps) {
   const { theme } = useUnistyles();
   const [isOpen, setIsOpen] = useState(false);
@@ -63,7 +66,8 @@ export function Select({
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ disabled }}
-        accessibilityLabel={title}
+        accessibilityLabel={accessibilityLabel ?? title}
+        accessibilityValue={{ text: selected ? selected.label : placeholder }}
         disabled={disabled}
         onPress={() => setIsOpen(true)}
         style={styles.trigger}

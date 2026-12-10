@@ -20,7 +20,13 @@ export function ProfileMenuSection({
   return (
     <View style={styles.section}>
       {title ? (
-        <Text variant="p3" color="muted" weight="semibold" style={styles.title}>
+        <Text
+          variant="p3"
+          color="muted"
+          weight="semibold"
+          accessibilityRole="header"
+          style={styles.title}
+        >
           {title}
         </Text>
       ) : null}

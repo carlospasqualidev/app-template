@@ -76,6 +76,8 @@ export function Button({
       accessibilityRole="button"
       accessibilityState={{ disabled: isDisabled, busy: loading }}
       disabled={isDisabled}
+      // `sm` tem 36 de altura; o hitSlop completa o alvo de toque de 44.
+      hitSlop={size === "sm" ? 4 : undefined}
       style={[styles.button, style]}
       {...props}
     >

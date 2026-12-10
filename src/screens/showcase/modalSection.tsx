@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Pressable } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
+import { Button } from "@/components/button";
 import { Modal } from "@/components/modal";
 import { Text } from "@/components/text";
 
@@ -15,15 +15,14 @@ export function ModalSection() {
       title="Modal"
       description="Bottom sheet com overlay, animação, safe area e teclado."
     >
-      <Pressable
+      <Button
+        variant="outline"
+        size="sm"
         onPress={() => setVisible(true)}
-        accessibilityRole="button"
-        style={styles.chip}
+        style={styles.trigger}
       >
-        <Text variant="p3" weight="medium">
-          Abrir modal
-        </Text>
-      </Pressable>
+        Abrir modal
+      </Button>
 
       <Modal
         visible={visible}
@@ -41,15 +40,8 @@ export function ModalSection() {
   );
 }
 
-const styles = StyleSheet.create((theme) => ({
-  chip: {
+const styles = StyleSheet.create({
+  trigger: {
     alignSelf: "flex-start",
-    minHeight: 44,
-    justifyContent: "center",
-    paddingVertical: theme.gap(1),
-    paddingHorizontal: theme.gap(1.5),
-    borderRadius: theme.radius.md,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
   },
-}));
+});

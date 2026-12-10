@@ -161,7 +161,6 @@ export function FormSection() {
           name="birthDate"
           label="Data de nascimento"
           mode="date"
-          placeholder="Selecionar data"
         />
         <SwitchField
           control={form.control}
