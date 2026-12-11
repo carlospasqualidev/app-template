@@ -66,6 +66,18 @@ const styles = StyleSheet.create((theme) => ({
 }));
 ```
 
+## Hierarquia de informação (regra dura)
+
+Todo card, folha ou seção que **informa** (não um formulário) tem três níveis, e quem bate o olho lê primeiro o que importa mais. Antes de escrever o JSX, escreva os três níveis numa linha cada; se não der, o card ainda não tem estrutura.
+
+1. **O fato principal, primeiro e junto.** O estado do registro e os dados que o definem (quem, desde quando, até quando, quanto) ficam no topo, como pares rótulo → valor (rótulo `p3` `color="muted"` em cima, valor `p2` embaixo), nunca numa frase que esconde o dado no meio do texto. Datas que formam um intervalo (desde / até) ficam lado a lado, não uma no topo e outra no rodapé.
+2. **Grupos nomeados, um tipo de item por grupo**, cada um com o **rótulo de grupo de lista** acima (nunca uma frase-introdução em texto corrido como "Você autorizou X a:"). Item de natureza diferente não entra na lista dos outros: o que o parceiro **pode fazer**, os **limites** dele e o que **você** pode fazer são três grupos.
+3. **Apoio em `muted`.** Só o que a decisão **não** depende. Limite, prazo, valor e quantidade que restringem uma ação são conteúdo (nível 1 ou 2), **nunca** rodapé em texto pequeno e apagado.
+
+- **Um sinal por item:** numa lista que já se chama "pode fazer", o check repetido em toda linha é ruído; o ícone do assunto basta.
+- **Mesmo peso para o mesmo nível**, e espaço entre grupos maior que entre itens de um grupo.
+- **Prova:** na captura em 320 dp, o primeiro bloco que chama atenção tem que ser o fato principal. Se tudo tem o mesmo peso, falta hierarquia.
+
 ## Texto de interface (UI)
 
 ### Acentuação e codificação (evitar mojibake)
