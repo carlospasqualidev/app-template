@@ -188,6 +188,7 @@ Uma `<View>` só fica se faz layout real (flex/spacing/posição) ou agrupa um n
 Todo texto exposto ao usuário em **português brasileiro (pt-BR)**.
 
 - Gramática e acentuação corretas.
+- **Um nome por conceito, o do [`docs/glossario.md`](docs/glossario.md)**, e um texto por ação ("Excluir", nunca também "Apagar"). Termo novo de domínio entra no glossário antes de ir para a tela, no mesmo PR.
 - Linguagem clara, objetiva e profissional.
 - Evite jargão técnico para usuários operacionais.
   - Correto: `Falha ao salvar o registro. Tente novamente.`

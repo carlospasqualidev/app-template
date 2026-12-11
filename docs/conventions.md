@@ -256,6 +256,20 @@ const onSubmit = form.handleSubmit((values) => signIn(values));
 <Button onPress={onSubmit} loading={form.formState.isSubmitting}>Entrar</Button>;
 ```
 
+### Modelo de salvar: uma regra por recipiente
+
+Todo formulário salva de um destes jeitos, e **o recipiente decide qual**, não a preferência da tarefa nem o irmão mais próximo. Se o código vizinho discordar desta tabela, a tabela vence e a divergência vai para o retorno da tarefa.
+
+| Recipiente | Botão | Onde |
+| --- | --- | --- |
+| **Formulário que envia** (login, cadastro, criar registro) | **Sempre visível**; `disabled` só pelo envio em curso (`loading`). A validação aparece no campo ao tocar no botão | No fim do formulário, ou na barra fixa do rodapé quando a tela rola |
+| **Edição de algo que já existe** (tela, `Modal` ou folha) | **Sempre visível, `disabled={!form.formState.isDirty}`** (mais os outros bloqueios), `loading` ao enviar | Barra fixa do rodapé da tela ou do `Modal`, fora da área que rola, acima do teclado |
+| **Interruptor isolado** (um `Switch` que liga ou desliga uma coisa, sem outro campo junto: preferência, notificação) | **Nenhum: grava ao trocar.** `disabled` enquanto grava, toast de sucesso, e na falha o interruptor volta à posição anterior (o `value` vem do dado do servidor, não de estado local) | O próprio interruptor, na linha dele |
+
+- **`Switch` dentro de um formulário com outros campos é campo, não ação**: não grava sozinho, entra no botão do formulário.
+- **Botão que aparece só depois de digitar é proibido no app**: com o teclado aberto, a pessoa não vê o botão surgir e procura a ação.
+- **Mudou esta regra? Mude aqui e no componente que a aplica no mesmo PR.** Regra que muda só no código vira duas regras, e a próxima tarefa copia a errada.
+
 ### Cobertura obrigatória com Zod
 
 **Todo formulário precisa ter cada campo coberto por um schema Zod — sem exceção.** A validação acontece **antes** do submit e antes de qualquer chamada à API. Nada de validação ad-hoc dentro do `onSubmit` ou em `useState`.
@@ -510,7 +524,7 @@ Mapa de significado (use a variante, não invente cor):
 - **`destructive`** — erro / negativo / destrutivo.
 - **`secondary`** e **`outline`** — **neutro**: rótulos e **totalizadores** (contadores/somatórios como "5 registros"). Totalizador **não tem status** → não recebe cor semântica (nada de arco-íris ciclando `success`/`warning`).
 
-Mapa de status→variante que se repete numa tela vive num `Map<string, BadgeVariant>` (sem object-injection — ver [Segurança](../CLAUDE.md#segurança) no `CLAUDE.md`). Ao precisar de um tom novo, **adicione o token no tema (light + dark) e uma variante no `Badge`** — nunca cor solta na tela. O mesmo vale para qualquer outro componente que comunique status.
+Mapa de status→variante vive num `Map<string, BadgeVariant>`, **um por enum, no `utils/` da feature dona do dado**, importado por toda tela que mostra aquele status (nunca variante literal nem segundo mapa; limiar que muda cor é uma constante nomeada também única), (sem object-injection — ver [Segurança](../CLAUDE.md#segurança) no `CLAUDE.md`). Ao precisar de um tom novo, **adicione o token no tema (light + dark) e uma variante no `Badge`** — nunca cor solta na tela. O mesmo vale para qualquer outro componente que comunique status.
 
 ## Sempre projete para claro E escuro (obrigatório)
 
